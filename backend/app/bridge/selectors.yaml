@@ -1,0 +1,47 @@
+version: 1
+base_url: "https://chat.deepseek.com"
+
+# URL patterns used to recognise the chat completion network response.
+completion_url_patterns:
+  - "/api/v0/chat/completion"
+  - "/chat/completion"
+
+input:
+  textarea: "textarea#chat-input, textarea[placeholder*='DeepSeek'], textarea"
+  # Актуальная вёрстка DeepSeek: кнопка отправки — <div role="button"
+  # class="ds-button ds-button--primary ds-button--filled ds-button--circle ..."> с иконкой стрелки.
+  send_button: "div[role='button'].ds-button--primary.ds-button--circle, div[role='button'].ds-button--primary, div[role='button'].send-button, button[type='submit']"
+  file_input: "input[type='file']"
+
+attachments:
+  preview: "[data-attachment], .ds-file-card, [class*='attachment-card'], [class*='file-card']"
+
+controls:
+  new_chat_button: "div:has-text('New chat'), a[href='/']"
+  deepthink_toggle: "div[role='button']:has-text('DeepThink'), button:has-text('DeepThink')"
+  search_toggle: "div[role='button']:has-text('Search'), button:has-text('Search')"
+  stop_button: "div[role='button']:has-text('Stop'), button[aria-label*='Stop']"
+
+messages:
+  assistant_container: ".ds-markdown, [data-message-role='assistant']"
+  reasoning_container: ".ds-think-content, [data-reasoning='true']"
+
+auth_and_alerts:
+  login_indicators:
+    - "input[type='password']"
+    - "button:has-text('Log in')"
+    - "button:has-text('Sign in')"
+  challenge_indicators:
+    - "iframe[src*='challenges.cloudflare.com']"
+    - "iframe[src*='turnstile']"
+    - "div:has-text('Verify you are human')"
+  limit_indicators:
+    - "div:has-text('server is busy')"
+    - "div:has-text('too many requests')"
+    - "div:has-text('reached the limit')"
+
+timings:
+  poll_interval_ms: 120
+  idle_finish_ms: 900
+  navigation_timeout_ms: 30000
+  generation_timeout_seconds: 120

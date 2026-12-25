@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+frontend/.vite/
+
+# Env & secrets
+.env
+*.pem
+*.key
+
+# Runtime data
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+storage_state*.json
+test_tmp*
+logs/
+*.log
+
+# Reports
+load_test_report.*
+
+# Setup tool (C app)
+setup_tool/bin/*.o
+setup_tool/bridge_setup.ini
+setup_tool/webview_data/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp

@@ -1,0 +1,244 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Material Design 3 tonal palettes (semantic roles, RGB channels) */
+:root,
+[data-theme='teal'] {
+  --m3-background: 244 251 248;
+  --m3-on-background: 23 29 28;
+  --m3-surface: 244 251 248;
+  --m3-on-surface: 23 29 28;
+  --m3-surface-variant: 218 229 225;
+  --m3-on-surface-variant: 63 73 71;
+  --m3-surface-container-lowest: 255 255 255;
+  --m3-surface-container-low: 238 245 242;
+  --m3-surface-container: 232 239 236;
+  --m3-surface-container-high: 226 234 231;
+  --m3-surface-container-highest: 221 228 225;
+  --m3-outline: 111 121 119;
+  --m3-outline-variant: 190 201 197;
+  --m3-primary: 0 106 96;
+  --m3-on-primary: 255 255 255;
+  --m3-primary-container: 158 242 228;
+  --m3-on-primary-container: 0 32 28;
+  --m3-secondary: 74 99 95;
+  --m3-on-secondary: 255 255 255;
+  --m3-secondary-container: 204 232 226;
+  --m3-on-secondary-container: 6 32 28;
+  --m3-tertiary: 69 97 121;
+  --m3-on-tertiary: 255 255 255;
+  --m3-tertiary-container: 203 229 255;
+  --m3-on-tertiary-container: 0 30 49;
+  --m3-error: 186 26 26;
+  --m3-on-error: 255 255 255;
+  --m3-error-container: 255 218 214;
+  --m3-on-error-container: 65 0 2;
+  --m3-inverse-surface: 43 50 49;
+  --m3-inverse-on-surface: 236 242 239;
+}
+
+[data-theme='indigo'] {
+  --m3-background: 251 248 255;
+  --m3-on-background: 27 27 33;
+  --m3-surface: 251 248 255;
+  --m3-on-surface: 27 27 33;
+  --m3-surface-variant: 227 225 236;
+  --m3-on-surface-variant: 70 70 79;
+  --m3-surface-container-lowest: 255 255 255;
+  --m3-surface-container-low: 245 242 250;
+  --m3-surface-container: 239 237 244;
+  --m3-surface-container-high: 233 231 239;
+  --m3-surface-container-highest: 227 225 234;
+  --m3-outline: 118 118 128;
+  --m3-outline-variant: 199 197 208;
+  --m3-primary: 67 85 185;
+  --m3-on-primary: 255 255 255;
+  --m3-primary-container: 220 225 255;
+  --m3-on-primary-container: 0 21 81;
+  --m3-secondary: 91 93 114;
+  --m3-on-secondary: 255 255 255;
+  --m3-secondary-container: 224 224 249;
+  --m3-on-secondary-container: 24 26 44;
+  --m3-tertiary: 119 83 109;
+  --m3-on-tertiary: 255 255 255;
+  --m3-tertiary-container: 255 215 241;
+  --m3-on-tertiary-container: 45 17 40;
+  --m3-error: 186 26 26;
+  --m3-on-error: 255 255 255;
+  --m3-error-container: 255 218 214;
+  --m3-on-error-container: 65 0 2;
+  --m3-inverse-surface: 48 48 54;
+  --m3-inverse-on-surface: 242 239 247;
+}
+
+[data-theme='amber'] {
+  --m3-background: 255 248 243;
+  --m3-on-background: 32 27 22;
+  --m3-surface: 255 248 243;
+  --m3-on-surface: 32 27 22;
+  --m3-surface-variant: 240 223 208;
+  --m3-on-surface-variant: 81 68 58;
+  --m3-surface-container-lowest: 255 255 255;
+  --m3-surface-container-low: 252 242 234;
+  --m3-surface-container: 246 236 228;
+  --m3-surface-container-high: 241 230 222;
+  --m3-surface-container-highest: 235 224 216;
+  --m3-outline: 131 116 105;
+  --m3-outline-variant: 213 195 181;
+  --m3-primary: 139 80 0;
+  --m3-on-primary: 255 255 255;
+  --m3-primary-container: 255 220 190;
+  --m3-on-primary-container: 44 22 0;
+  --m3-secondary: 114 90 66;
+  --m3-on-secondary: 255 255 255;
+  --m3-secondary-container: 254 221 190;
+  --m3-on-secondary-container: 41 24 6;
+  --m3-tertiary: 91 98 55;
+  --m3-on-tertiary: 255 255 255;
+  --m3-tertiary-container: 223 230 179;
+  --m3-on-tertiary-container: 25 30 0;
+  --m3-error: 186 26 26;
+  --m3-on-error: 255 255 255;
+  --m3-error-container: 255 218 214;
+  --m3-on-error-container: 65 0 2;
+  --m3-inverse-surface: 54 47 42;
+  --m3-inverse-on-surface: 250 238 230;
+}
+
+[data-theme='rose'] {
+  --m3-background: 255 248 248;
+  --m3-on-background: 34 25 28;
+  --m3-surface: 255 248 248;
+  --m3-on-surface: 34 25 28;
+  --m3-surface-variant: 242 221 225;
+  --m3-on-surface-variant: 81 67 71;
+  --m3-surface-container-lowest: 255 255 255;
+  --m3-surface-container-low: 255 240 241;
+  --m3-surface-container: 252 234 236;
+  --m3-surface-container-high: 247 228 231;
+  --m3-surface-container-highest: 241 222 225;
+  --m3-outline: 131 115 119;
+  --m3-outline-variant: 213 194 198;
+  --m3-primary: 152 64 97;
+  --m3-on-primary: 255 255 255;
+  --m3-primary-container: 255 217 226;
+  --m3-on-primary-container: 62 0 29;
+  --m3-secondary: 116 86 95;
+  --m3-on-secondary: 255 255 255;
+  --m3-secondary-container: 253 217 224;
+  --m3-on-secondary-container: 43 21 28;
+  --m3-tertiary: 124 86 53;
+  --m3-on-tertiary: 255 255 255;
+  --m3-tertiary-container: 255 220 194;
+  --m3-on-tertiary-container: 46 21 0;
+  --m3-error: 186 26 26;
+  --m3-on-error: 255 255 255;
+  --m3-error-container: 255 218 214;
+  --m3-on-error-container: 65 0 2;
+  --m3-inverse-surface: 56 46 49;
+  --m3-inverse-on-surface: 255 237 240;
+}
+
+[data-theme='graphite'] {
+  --m3-background: 15 21 19;
+  --m3-on-background: 222 228 225;
+  --m3-surface: 15 21 19;
+  --m3-on-surface: 222 228 225;
+  --m3-surface-variant: 63 73 70;
+  --m3-on-surface-variant: 190 201 197;
+  --m3-surface-container-lowest: 10 16 14;
+  --m3-surface-container-low: 23 29 27;
+  --m3-surface-container: 27 33 32;
+  --m3-surface-container-high: 38 44 42;
+  --m3-surface-container-highest: 49 55 53;
+  --m3-outline: 136 147 144;
+  --m3-outline-variant: 63 73 70;
+  --m3-primary: 79 216 200;
+  --m3-on-primary: 0 55 49;
+  --m3-primary-container: 0 80 72;
+  --m3-on-primary-container: 158 242 228;
+  --m3-secondary: 177 204 198;
+  --m3-on-secondary: 28 53 49;
+  --m3-secondary-container: 51 75 71;
+  --m3-on-secondary-container: 204 232 226;
+  --m3-tertiary: 168 202 230;
+  --m3-on-tertiary: 12 52 73;
+  --m3-tertiary-container: 45 75 97;
+  --m3-on-tertiary-container: 203 229 255;
+  --m3-error: 255 180 171;
+  --m3-on-error: 105 0 5;
+  --m3-error-container: 147 0 10;
+  --m3-on-error-container: 255 218 214;
+  --m3-inverse-surface: 222 228 225;
+  --m3-inverse-on-surface: 43 50 49;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Helvetica Neue', sans-serif;
+  }
+  body {
+    @apply bg-bg text-ink antialiased text-[14px] leading-normal;
+  }
+  code,
+  pre {
+    font-family: 'Cascadia Mono', 'Consolas', monospace;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface border border-line rounded-2xl;
+  }
+  .panel-head {
+    @apply flex items-center justify-between gap-3 px-5 py-4 border-b border-line;
+  }
+  .panel-title {
+    @apply text-[16px] font-semibold text-ink;
+  }
+  .label {
+    @apply block text-[12px] font-medium text-muted mb-1.5;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[14px] text-ink placeholder:text-muted focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-medium transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn rounded-full bg-primary text-onprimary hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply btn bg-secondarycontainer text-onsecondarycontainer hover:opacity-90;
+  }
+  .btn-danger {
+    @apply btn border border-red-200 bg-transparent text-danger hover:bg-errorcontainer;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-primary hover:bg-primary/10;
+  }
+  .nav-item {
+    @apply flex items-center gap-3 rounded-full px-4 py-2.5 text-[14px] text-muted hover:bg-surfacehigh hover:text-ink transition-colors duration-150;
+  }
+  .nav-item-active {
+    @apply bg-secondarycontainer text-onsecondarycontainer font-medium hover:bg-secondarycontainer hover:text-onsecondarycontainer;
+  }
+  .table-head {
+    @apply bg-surfacecontainer text-left text-[12px] font-medium text-muted;
+  }
+  .alert-error {
+    @apply rounded-xl bg-errorcontainer px-4 py-3 text-[13px] text-onerrorcontainer;
+  }
+  .alert-info {
+    @apply rounded-xl bg-primarycontainer px-4 py-3 text-[13px] text-onprimarycontainer;
+  }
+}

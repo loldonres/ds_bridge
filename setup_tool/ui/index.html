@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="ru" data-theme="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS Bridge Setup</title>
+<link rel="stylesheet" href="font.css">
+<style>
+:root {
+  --md-sys-color-primary: #006a60;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #9ef2e4;
+  --md-sys-color-on-primary-container: #00201c;
+  --md-sys-color-secondary: #4a635f;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #cce8e2;
+  --md-sys-color-on-secondary-container: #06201c;
+  --md-sys-color-tertiary: #456179;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #cbe5ff;
+  --md-sys-color-on-tertiary-container: #001e31;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-surface: #f4fbf8;
+  --md-sys-color-on-surface: #171d1c;
+  --md-sys-color-surface-variant: #dae5e1;
+  --md-sys-color-on-surface-variant: #3f4947;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #eef5f2;
+  --md-sys-color-surface-container: #e8efec;
+  --md-sys-color-surface-container-high: #e2eae7;
+  --md-sys-color-surface-container-highest: #dde4e1;
+  --md-sys-color-outline: #6f7977;
+  --md-sys-color-outline-variant: #bec9c5;
+  --md-sys-color-inverse-surface: #2b3231;
+  --md-sys-color-inverse-on-surface: #ecf2ef;
+  --md-sys-color-scrim: #000000;
+  --swatch: #006a60;
+}
+:root[data-theme="indigo"] {
+  --md-sys-color-primary: #4355b9;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #dce1ff;
+  --md-sys-color-on-primary-container: #001551;
+  --md-sys-color-secondary: #5b5d72;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #e0e0f9;
+  --md-sys-color-on-secondary-container: #181a2c;
+  --md-sys-color-tertiary: #77536d;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffd7f1;
+  --md-sys-color-on-tertiary-container: #2d1128;
+  --md-sys-color-surface: #fbf8ff;
+  --md-sys-color-on-surface: #1b1b21;
+  --md-sys-color-surface-variant: #e3e1ec;
+  --md-sys-color-on-surface-variant: #46464f;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f5f2fa;
+  --md-sys-color-surface-container: #efedf4;
+  --md-sys-color-surface-container-high: #e9e7ef;
+  --md-sys-color-surface-container-highest: #e3e1ea;
+  --md-sys-color-outline: #767680;
+  --md-sys-color-outline-variant: #c7c5d0;
+  --md-sys-color-inverse-surface: #303036;
+  --md-sys-color-inverse-on-surface: #f2eff7;
+  --swatch: #4355b9;
+}
+:root[data-theme="amber"] {
+  --md-sys-color-primary: #8b5000;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffdcbe;
+  --md-sys-color-on-primary-container: #2c1600;
+  --md-sys-color-secondary: #725a42;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #fedDBE;
+  --md-sys-color-on-secondary-container: #291806;
+  --md-sys-color-tertiary: #5b6237;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #dfe6b3;
+  --md-sys-color-on-tertiary-container: #191e00;
+  --md-sys-color-surface: #fff8f3;
+  --md-sys-color-on-surface: #201b16;
+  --md-sys-color-surface-variant: #f0dfd0;
+  --md-sys-color-on-surface-variant: #51443a;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fcf2ea;
+  --md-sys-color-surface-container: #f6ece4;
+  --md-sys-color-surface-container-high: #f1e6de;
+  --md-sys-color-surface-container-highest: #ebe0d8;
+  --md-sys-color-outline: #837469;
+  --md-sys-color-outline-variant: #d5c3b5;
+  --md-sys-color-inverse-surface: #362f2a;
+  --md-sys-color-inverse-on-surface: #faeee6;
+  --swatch: #8b5000;
+}
+:root[data-theme="rose"] {
+  --md-sys-color-primary: #984061;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffd9e2;
+  --md-sys-color-on-primary-container: #3e001d;
+  --md-sys-color-secondary: #74565f;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #fdd9e0;
+  --md-sys-color-on-secondary-container: #2b151c;
+  --md-sys-color-tertiary: #7c5635;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffdcc2;
+  --md-sys-color-on-tertiary-container: #2e1500;
+  --md-sys-color-surface: #fff8f8;
+  --md-sys-color-on-surface: #22191c;
+  --md-sys-color-surface-variant: #f2dde1;
+  --md-sys-color-on-surface-variant: #514347;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fff0f1;
+  --md-sys-color-surface-container: #fceaec;
+  --md-sys-color-surface-container-high: #f7e4e7;
+  --md-sys-color-surface-container-highest: #f1dee1;
+  --md-sys-color-outline: #837377;
+  --md-sys-color-outline-variant: #d5c2c6;
+  --md-sys-color-inverse-surface: #382e31;
+  --md-sys-color-inverse-on-surface: #ffedf0;
+  --swatch: #984061;
+}
+:root[data-theme="graphite"] {
+  --md-sys-color-primary: #4fd8c8;
+  --md-sys-color-on-primary: #003731;
+  --md-sys-color-primary-container: #005048;
+  --md-sys-color-on-primary-container: #9ef2e4;
+  --md-sys-color-secondary: #b1ccc6;
+  --md-sys-color-on-secondary: #1c3531;
+  --md-sys-color-secondary-container: #334b47;
+  --md-sys-color-on-secondary-container: #cce8e2;
+  --md-sys-color-tertiary: #a8cae6;
+  --md-sys-color-on-tertiary: #0c3449;
+  --md-sys-color-tertiary-container: #2d4b61;
+  --md-sys-color-on-tertiary-container: #cbe5ff;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+  --md-sys-color-surface: #0f1513;
+  --md-sys-color-on-surface: #dee4e1;
+  --md-sys-color-surface-variant: #3f4946;
+  --md-sys-color-on-surface-variant: #bec9c5;
+  --md-sys-color-surface-container-lowest: #0a100e;
+  --md-sys-color-surface-container-low: #171d1b;
+  --md-sys-color-surface-container: #1b2120;
+  --md-sys-color-surface-container-high: #262c2a;
+  --md-sys-color-surface-container-highest: #313735;
+  --md-sys-color-outline: #889390;
+  --md-sys-color-outline-variant: #3f4946;
+  --md-sys-color-inverse-surface: #dee4e1;
+  --md-sys-color-inverse-on-surface: #2b3231;
+  --swatch: #4fd8c8;
+}
+
+:root {
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+  --md-ref-typeface-plain: 'Inter', 'Roboto Flex', sans-serif;
+  --md-ref-typeface-mono: 'Cascadia Mono', 'Consolas', monospace;
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-ref-typeface-plain);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button, input, select, textarea { font-family: inherit; }
+::selection { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+
+.ic { width: 20px; height: 20px; flex: none; }
+.ic-sm { width: 18px; height: 18px; }
+
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* Navigation drawer */
+.drawer {
+  width: 256px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-sys-color-surface-container-low);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  padding: 12px;
+  transition: width 180ms var(--md-sys-motion-easing-standard);
+}
+.brand { display: flex; align-items: center; gap: 12px; padding: 12px 8px 20px; }
+.brand img { width: 40px; height: 40px; border-radius: var(--md-sys-shape-corner-medium); flex: none; }
+.brand-title { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--md-sys-color-on-surface); }
+.brand-sub { font-size: 12px; line-height: 16px; color: var(--md-sys-color-on-surface-variant); }
+.nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  height: 52px; padding: 0 16px;
+  border: none; border-radius: var(--md-sys-shape-corner-full);
+  background: transparent; color: var(--md-sys-color-on-surface-variant);
+  font-size: 14px; font-weight: 500; text-align: left; cursor: pointer;
+  transition: background-color 150ms var(--md-sys-motion-easing-standard), color 150ms;
+}
+.nav-item:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); color: var(--md-sys-color-on-surface); }
+.nav-item.active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); font-weight: 600; }
+.nav-item .ic { width: 22px; height: 22px; }
+.nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawer-footer { border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 12px; font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+.drawer-footer .version { padding: 8px 8px 0; }
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.topbar {
+  flex: none; display: flex; align-items: center; gap: 12px;
+  padding: 16px 24px 8px; min-height: 76px;
+}
+.topbar-titles { flex: 1; min-width: 0; }
+.topbar h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.topbar p { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--md-sys-color-on-surface-variant); }
+.topbar-actions { display: flex; align-items: center; gap: 4px; }
+.content { flex: 1; overflow: auto; padding: 8px 24px 32px; }
+.page { display: none; max-width: 1120px; margin: 0 auto; }
+.page.active { display: block; }
+.page-inner { display: flex; flex-direction: column; gap: 16px; }
+
+/* Cards */
+.card {
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  padding: 20px;
+}
+.card.flush { padding: 0; overflow: hidden; }
+.card.tight { padding: 16px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.card-title { margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; }
+.card-sub { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--md-sys-color-on-surface-variant); }
+.divider { border: none; border-top: 1px solid var(--md-sys-color-outline-variant); margin: 0; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 22px;
+  border: none; border-radius: var(--md-sys-shape-corner-full);
+  font-size: 13px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap;
+  cursor: pointer; transition: background-color 150ms var(--md-sys-motion-easing-standard), box-shadow 150ms, opacity 150ms;
+}
+.btn:focus-visible, .icon-btn:focus-visible, .nav-item:focus-visible, .guide-tab:focus-visible, .theme-chip:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px;
+}
+.btn:disabled { opacity: 0.38; cursor: default; }
+.btn-filled { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.btn-filled:hover:not(:disabled) { background: color-mix(in srgb, var(--md-sys-color-primary) 90%, var(--md-sys-color-on-primary)); }
+.btn-tonal { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.btn-tonal:hover:not(:disabled) { background: color-mix(in srgb, var(--md-sys-color-secondary-container) 90%, var(--md-sys-color-on-secondary-container)); }
+.btn-outlined { background: transparent; color: var(--md-sys-color-primary); box-shadow: inset 0 0 0 1px var(--md-sys-color-outline); }
+.btn-outlined:hover:not(:disabled) { background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent); }
+.btn-text { background: transparent; color: var(--md-sys-color-primary); padding: 0 12px; }
+.btn-text:hover:not(:disabled) { background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent); }
+.btn-danger { background: transparent; color: var(--md-sys-color-error); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-error) 60%, transparent); }
+.btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--md-sys-color-error) 8%, transparent); }
+.btn-sm { height: 32px; padding: 0 14px; font-size: 12px; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border: none; border-radius: var(--md-sys-shape-corner-full);
+  background: transparent; color: var(--md-sys-color-on-surface-variant); cursor: pointer;
+  transition: background-color 150ms;
+}
+.icon-btn:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); color: var(--md-sys-color-on-surface); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Text fields */
+.tf { position: relative; display: block; width: 100%; }
+.tf input, .tf textarea {
+  width: 100%; background: transparent; color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-sys-shape-corner-small);
+  padding: 15px 14px; font-size: 14px; line-height: 20px; outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.tf textarea { min-height: 108px; resize: vertical; line-height: 1.5; }
+.tf label {
+  position: absolute; left: 10px; top: 15px; padding: 0 4px;
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant); font-size: 14px; pointer-events: none;
+  transition: top 150ms var(--md-sys-motion-easing-standard), font-size 150ms, color 150ms;
+}
+.tf input:focus + label, .tf textarea:focus + label,
+.tf input:not(:placeholder-shown) + label, .tf textarea:not(:placeholder-shown) + label {
+  top: -8px; font-size: 12px; line-height: 16px; color: var(--md-sys-color-primary);
+}
+.tf input:focus, .tf textarea:focus { border: 2px solid var(--md-sys-color-primary); padding: 14px 13px; }
+.tf.floating label { top: -8px; font-size: 12px; line-height: 16px; }
+.field-label { display: block; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--md-sys-color-on-surface-variant); margin-bottom: 6px; }
+select.select, input.select {
+  width: 100%; height: 44px; padding: 0 12px; font-size: 14px;
+  color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-sys-shape-corner-small); outline: none;
+}
+select.select:focus { border: 2px solid var(--md-sys-color-primary); }
+
+/* Switch */
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
+.switch-row .switch-text { font-size: 14px; color: var(--md-sys-color-on-surface); }
+.switch { position: relative; width: 52px; height: 32px; flex: none; }
+.switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.switch-track {
+  position: absolute; inset: 0; border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-outline);
+  transition: background-color 150ms, box-shadow 150ms;
+}
+.switch-thumb {
+  position: absolute; top: 8px; left: 8px; width: 16px; height: 16px;
+  border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-outline);
+  transition: all 150ms var(--md-sys-motion-easing-standard);
+}
+.switch input:checked + .switch-track { background: var(--md-sys-color-primary); box-shadow: none; }
+.switch input:checked + .switch-track .switch-thumb { top: 4px; left: 24px; width: 24px; height: 24px; background: var(--md-sys-color-on-primary); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
+
+/* Status badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px;
+  border-radius: var(--md-sys-shape-corner-full); font-size: 12px; font-weight: 600; line-height: 16px;
+}
+.badge.ok { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.badge.err { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+.badge.warn { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+.badge.neutral { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); }
+.status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.status-text { font-size: 15px; font-weight: 600; }
+.muted { color: var(--md-sys-color-on-surface-variant); }
+.small { font-size: 12px; line-height: 16px; }
+.mono { font-family: var(--md-ref-typeface-mono); }
+
+/* Checks list */
+.check-list { display: flex; flex-direction: column; }
+.check-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); font-size: 13px; }
+.check-item:last-child { border-bottom: none; padding-bottom: 0; }
+.check-item:first-child { padding-top: 0; }
+.check-item .ok-ic { color: var(--md-sys-color-primary); }
+.check-item .bad-ic { color: var(--md-sys-color-error); }
+.check-item.bad { color: var(--md-sys-color-on-error-container); }
+
+/* Console */
+.console {
+  margin: 0; padding: 14px 16px; height: 300px; overflow: auto;
+  background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface);
+  border-radius: var(--md-sys-shape-corner-medium);
+  font-family: var(--md-ref-typeface-mono); font-size: 12.5px; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word;
+}
+.console.tall { height: 420px; }
+.console.short { height: 200px; }
+
+/* Panel iframe */
+.panel-frame-wrap {
+  position: relative; height: calc(100vh - 210px); min-height: 460px;
+  border-radius: var(--md-sys-shape-corner-large); overflow: hidden;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+.panel-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+.panel-placeholder {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; text-align: center; padding: 24px; background: var(--md-sys-color-surface-container-low);
+}
+.panel-placeholder h3 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
+.panel-placeholder p { margin: 0; max-width: 440px; color: var(--md-sys-color-on-surface-variant); font-size: 13px; line-height: 19px; }
+
+/* Settings */
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.form-stack { display: flex; flex-direction: column; gap: 16px; }
+.theme-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.theme-chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+  border-radius: var(--md-sys-shape-corner-full); border: 1px solid var(--md-sys-color-outline);
+  background: transparent; color: var(--md-sys-color-on-surface); font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background-color 150ms;
+}
+.theme-chip:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent); }
+.theme-chip.active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-color: transparent; }
+.swatch { width: 18px; height: 18px; border-radius: var(--md-sys-shape-corner-full); border: 1px solid color-mix(in srgb, var(--md-sys-color-outline) 50%, transparent); }
+.swatch[data-t="teal"] { background: #006a60; }
+.swatch[data-t="indigo"] { background: #4355b9; }
+.swatch[data-t="amber"] { background: #8b5000; }
+.swatch[data-t="rose"] { background: #984061; }
+.swatch[data-t="graphite"] { background: #222a28; }
+.hint-box {
+  display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);
+  font-size: 13px; line-height: 19px;
+}
+.hint-box .ic { margin-top: 1px; }
+
+/* Guide */
+.guide-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; align-items: start; }
+.guide-nav { display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-low); border: 1px solid var(--md-sys-color-outline-variant); height: fit-content; }
+.guide-tab {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; text-align: left;
+  border: none; border-radius: var(--md-sys-shape-corner-full); background: transparent;
+  color: var(--md-sys-color-on-surface-variant); font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background-color 150ms;
+}
+.guide-tab:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); color: var(--md-sys-color-on-surface); }
+.guide-tab.active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); font-weight: 600; }
+.guide-num { width: 22px; height: 22px; border-radius: var(--md-sys-shape-corner-full); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: color-mix(in srgb, currentColor 15%, transparent); flex: none; }
+.guide-article { min-height: 480px; }
+.guide-article h2 { margin: 0 0 12px; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.guide-article h3 { margin: 20px 0 8px; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--md-sys-color-primary); }
+.guide-article p { margin: 0 0 10px; font-size: 14px; line-height: 1.65; }
+.guide-article ul, .guide-article ol { margin: 0 0 12px; padding-left: 22px; }
+.guide-article li { margin: 5px 0; line-height: 1.6; }
+.guide-article code { font-family: var(--md-ref-typeface-mono); font-size: 12.5px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); padding: 1px 6px; border-radius: var(--md-sys-shape-corner-extra-small); }
+.guide-article pre { margin: 8px 0 14px; padding: 12px 14px; background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); border-radius: var(--md-sys-shape-corner-medium); overflow: auto; font-family: var(--md-ref-typeface-mono); font-size: 12.5px; line-height: 1.55; }
+.guide-article pre code { background: transparent; color: inherit; padding: 0; }
+.guide-article strong { font-weight: 600; }
+.guide-article .steps { counter-reset: step; list-style: none; padding-left: 0; }
+.guide-article .steps li { position: relative; padding-left: 34px; margin: 8px 0; }
+.guide-article .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* Dialog / snackbar */
+.scrim { position: fixed; inset: 0; z-index: 100; background: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.dialog {
+  width: min(480px, 100%); max-height: 85vh; overflow: auto;
+  background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface);
+  border-radius: var(--md-sys-shape-corner-extra-large); padding: 24px;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--md-sys-color-scrim) 24%, transparent);
+}
+.dialog h2 { margin: 0 0 12px; font-size: 21px; line-height: 28px; font-weight: 600; }
+.dialog p { margin: 0 0 12px; font-size: 14px; line-height: 1.55; color: var(--md-sys-color-on-surface-variant); }
+.dialog ul { margin: 0 0 12px; padding-left: 20px; }
+.dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.snackbar {
+  position: fixed; left: 50%; bottom: 24px; z-index: 200; transform: translate(-50%, 16px);
+  max-width: min(560px, calc(100vw - 32px));
+  background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface);
+  padding: 12px 18px; border-radius: var(--md-sys-shape-corner-small);
+  font-size: 13px; line-height: 18px; opacity: 0; pointer-events: none;
+  transition: opacity 180ms var(--md-sys-motion-easing-standard), transform 180ms var(--md-sys-motion-easing-standard);
+}
+.snackbar.show { opacity: 1; transform: translate(-50%, 0); }
+.snackbar.error { background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); }
+
+.kv { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; }
+.kv span { color: var(--md-sys-color-on-surface-variant); }
+.empty { color: var(--md-sys-color-on-surface-variant); font-size: 13px; padding: 12px 0; }
+
+@media (max-width: 1000px) {
+  .drawer { width: 84px; padding: 12px 10px; }
+  .brand { justify-content: center; padding: 8px 0 16px; }
+  .brand-text, .nav-label, .drawer-footer { display: none; }
+  .nav-item { justify-content: center; padding: 0; }
+  .guide-layout { grid-template-columns: 1fr; }
+  .guide-nav { flex-direction: row; overflow-x: auto; padding: 6px; }
+  .guide-tab { flex: none; }
+  .guide-num { display: none; }
+  .topbar { padding: 12px 16px 6px; }
+  .content { padding: 8px 16px 24px; }
+}
+
+.lang-chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px;
+  border-radius: var(--md-sys-shape-corner-full); border: 1px solid var(--md-sys-color-outline);
+  background: transparent; color: var(--md-sys-color-on-surface); font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background-color 150ms;
+}
+.lang-chip:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent); }
+.lang-chip.active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-color: transparent; }
+.lang-chip:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></g></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 17a2 2 0 0 1 2-2h13"/></g></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></g></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></g></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 3l4 4M15 5l3 3"/></g></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20z"/><path d="M12 9v5M12 17.5v.5"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></g></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 4 4-4 4M11 15h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="app">
+  <nav class="drawer" aria-label="Sections">
+    <div class="brand">
+      <img src="logo.svg" alt="">
+      <div class="brand-text">
+        <div class="brand-title">DeepSeek Bridge</div>
+        <div class="brand-sub" data-i18n="brand_sub">Настройка и запуск</div>
+      </div>
+    </div>
+    <div class="nav-list" id="navList">
+      <button class="nav-item active" data-page="home"><svg class="ic"><use href="#i-home"/></svg><span class="nav-label" data-i18n="nav_home">Главная</span></button>
+      <button class="nav-item" data-page="panel"><svg class="ic"><use href="#i-globe"/></svg><span class="nav-label" data-i18n="nav_panel">Панель</span></button>
+      <button class="nav-item" data-page="settings"><svg class="ic"><use href="#i-settings"/></svg><span class="nav-label" data-i18n="nav_settings">Настройки</span></button>
+      <button class="nav-item" data-page="guide"><svg class="ic"><use href="#i-book"/></svg><span class="nav-label" data-i18n="nav_guide">Инструкция</span></button>
+      <button class="nav-item" data-page="diag"><svg class="ic"><use href="#i-activity"/></svg><span class="nav-label" data-i18n="nav_diag">Диагностика</span></button>
+      <button class="nav-item" data-page="bot"><svg class="ic"><use href="#i-send"/></svg><span class="nav-label" data-i18n="nav_bot">Telegram-бот</span></button>
+    </div>
+    <div class="drawer-footer">
+      <div class="version">DS Bridge Setup 1.0</div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-titles">
+        <h1 id="pageTitle" data-i18n="page_home_title">Главная</h1>
+        <p id="pageSubtitle" data-i18n="page_home_sub">Сервисы, вход в DeepSeek и журнал</p>
+      </div>
+      <div class="topbar-actions" id="topActions"></div>
+    </header>
+
+    <main class="content">
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <div class="page-inner">
+          <div class="card">
+            <div class="status-line" style="justify-content: space-between;">
+              <div class="status-line">
+                <span class="status-text" id="homeBackendText">Backend: остановлен</span>
+                <span class="badge neutral" id="homeBackendBadge" data-i18n="backend_stopped">остановлен</span>
+              </div>
+              <span class="small muted" data-i18n="home_embedded">Веб-панель встроена в это окно</span>
+            </div>
+            <p class="small muted" style="margin: 8px 0 16px;"><span data-i18n="home_panel_addr">Адрес панели:</span> <span class="mono" id="homePanelUrl">http://127.0.0.1:8000/</span></p>
+            <div class="btn-row">
+              <button class="btn btn-filled" id="btnStartBackend"><svg class="ic ic-sm"><use href="#i-play"/></svg><span data-i18n="btn_start_backend">Запустить Backend</span></button>
+              <button class="btn btn-tonal" id="btnStopBackend"><svg class="ic ic-sm"><use href="#i-stop"/></svg><span data-i18n="btn_stop">Остановить</span></button>
+              <button class="btn btn-tonal" id="btnOpenPanel"><svg class="ic ic-sm"><use href="#i-globe"/></svg><span data-i18n="btn_open_panel">Открыть панель</span></button>
+              <button class="btn btn-outlined" id="btnSwagger">Swagger /docs</button>
+              <button class="btn btn-outlined" id="btnLoginHelper"><svg class="ic ic-sm"><use href="#i-key"/></svg><span data-i18n="btn_login_helper">Вход в DeepSeek</span></button>
+              <button class="btn btn-text" id="btnOpenFolder"><svg class="ic ic-sm"><use href="#i-folder"/></svg><span data-i18n="btn_open_folder">Папка проекта</span></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="checks_title">Окружение</h2>
+                <p class="card-sub" data-i18n="checks_sub">Проверка компонентов перед запуском</p>
+              </div>
+              <button class="btn btn-text btn-sm" id="btnRefreshChecks"><svg class="ic ic-sm"><use href="#i-refresh"/></svg><span data-i18n="btn_refresh_checks">Обновить проверку</span></button>
+            </div>
+            <div class="check-list" id="homeChecks"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="backend_log_title">Журнал Backend</h2>
+                <p class="card-sub" data-i18n="backend_log_sub">Логи сервера в реальном времени</p>
+              </div>
+              <button class="btn btn-text btn-sm" id="btnClearBackendLog"><svg class="ic ic-sm"><use href="#i-trash"/></svg><span data-i18n="btn_clear">Очистить</span></button>
+            </div>
+            <pre class="console" id="logBackend"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL -->
+      <section class="page" id="page-panel">
+        <div class="page-inner">
+          <div class="card tight">
+            <div class="status-line" style="justify-content: space-between;">
+              <div class="status-line">
+                <span class="small muted" data-i18n="panel_embedded">Встроенная веб-панель</span>
+                <span class="badge neutral" id="panelStatusBadge" data-i18n="panel_stopped">backend не запущен</span>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-tonal btn-sm" id="btnPanelRefresh"><svg class="ic ic-sm"><use href="#i-refresh"/></svg><span data-i18n="btn_refresh">Обновить</span></button>
+                <button class="btn btn-outlined btn-sm" id="btnPanelBrowser"><svg class="ic ic-sm"><use href="#i-external"/></svg><span data-i18n="btn_in_browser">В браузере</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-frame-wrap" id="panelWrap">
+            <iframe id="panelFrame" title="DeepSeek Bridge control panel"></iframe>
+            <div class="panel-placeholder" id="panelPlaceholder">
+              <svg class="ic" style="width:40px;height:40px;color:var(--md-sys-color-primary)"><use href="#i-globe"/></svg>
+              <h3 id="panelPlaceholderTitle" data-i18n="panel_placeholder_title">Панель пока не загружена</h3>
+              <p id="panelPlaceholderText" data-i18n="panel_placeholder_text">Backend не запущен. Нажмите «Запустить Backend» на вкладке «Главная», затем откройте панель снова.</p>
+              <div class="btn-row" style="justify-content:center;">
+                <button class="btn btn-filled btn-sm" id="btnPanelStart" data-i18n="btn_start_backend">Запустить Backend</button>
+                <button class="btn btn-outlined btn-sm" id="btnPanelExternal" data-i18n="btn_open_in_browser">Открыть в браузере</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="page-inner">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="theme_title">Тема оформления</h2>
+                <p class="card-sub" data-i18n="theme_sub">Цветовая схема Material Design 3 применяется сразу</p>
+              </div>
+            </div>
+            <div class="theme-grid" id="themeGrid"></div>
+            <div class="divider" style="margin: 18px 0 14px;"></div>
+            <div class="card-head" style="margin-bottom: 10px;">
+              <div>
+                <h2 class="card-title" data-i18n="language_title">Язык интерфейса</h2>
+                <p class="card-sub" data-i18n="language_sub">Русский или English — применяется сразу</p>
+              </div>
+            </div>
+            <div class="theme-grid" id="langGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="env_title">Параметры backend\.env</h2>
+                <p class="card-sub" data-i18n="env_sub">Основные настройки моста. Обычно достаточно указать email и пароль администратора.</p>
+              </div>
+              <label class="switch-row" style="gap:10px;">
+                <span class="switch-text small" data-i18n="show_secrets">Показать секреты</span>
+                <span class="switch"><input type="checkbox" id="showSecrets"><span class="switch-track"><span class="switch-thumb"></span></span></span>
+              </label>
+            </div>
+            <div class="settings-grid" id="envFields"></div>
+            <div class="divider" style="margin: 20px 0 16px;"></div>
+            <div class="form-stack">
+              <div class="settings-grid">
+                <div class="tf" id="browsersField">
+                  <input id="browsersPath" type="text" placeholder=" ">
+                  <label for="browsersPath">PLAYWRIGHT_BROWSERS_PATH</label>
+                </div>
+                <div class="card tight" style="padding: 12px 16px; background: var(--md-sys-color-surface-container);">
+                  <label class="switch-row">
+                    <span class="switch-text" data-i18n="headless_label">Запускать браузер без окна (headless)</span>
+                    <span class="switch"><input type="checkbox" id="headlessSw"><span class="switch-track"><span class="switch-thumb"></span></span></span>
+                  </label>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-filled" id="btnSaveSettings" data-i18n="btn_save_env">Сохранить .env</button>
+                <button class="btn btn-tonal" id="btnReloadEnv"><svg class="ic ic-sm"><use href="#i-refresh"/></svg><span data-i18n="btn_reload_env">Перечитать .env</span></button>
+                <button class="btn btn-outlined" id="btnGenFernet"><svg class="ic ic-sm"><use href="#i-key"/></svg><span data-i18n="btn_gen_fernet">Сгенерировать ENCRYPTION_KEY</span></button>
+                <button class="btn btn-outlined" id="btnGenJwt"><svg class="ic ic-sm"><use href="#i-key"/></svg><span data-i18n="btn_gen_jwt">Сгенерировать JWT_SECRET</span></button>
+              </div>
+              <div class="hint-box">
+                <svg class="ic ic-sm"><use href="#i-info"/></svg>
+                <div data-i18n-html="env_hint_html">Файл <code>backend\.env</code>. Смена <strong>ENCRYPTION_KEY</strong> делает сохранённый <code>storage_state</code> нечитаемым — потребуется повторный вход в DeepSeek.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="rate_title">Защита аккаунта от бана</h2>
+                <p class="card-sub" data-i18n="rate_sub">Общий лимит запросов к DeepSeek для всех API-клиентов и Telegram-бота. При превышении мост отвечает 429 и не отправляет запрос в DeepSeek.</p>
+              </div>
+            </div>
+            <div class="settings-grid" id="rateFields"></div>
+            <div class="hint-box" style="margin-top: 16px;">
+              <svg class="ic ic-sm"><use href="#i-info"/></svg>
+              <div data-i18n="rate_hint">Ограничения действуют одновременно: в минуту, в час и в сутки. Не ставьте слишком большие значения — умеренный лимит снижает риск ограничений и бана аккаунта DeepSeek.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GUIDE -->
+      <section class="page" id="page-guide">
+        <div class="guide-layout">
+          <div class="guide-nav" id="guideNav"></div>
+          <article class="card guide-article" id="guideArticle"></article>
+        </div>
+      </section>
+
+      <!-- DIAGNOSTICS -->
+      <section class="page" id="page-diag">
+        <div class="page-inner">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="diag_card_title">Проверка и обслуживание</h2>
+                <p class="card-sub" data-i18n="diag_card_sub">Проверьте окружение или запустите тесты. Результат появится ниже.</p>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-tonal" id="btnDiagCheck"><svg class="ic ic-sm"><use href="#i-check"/></svg><span data-i18n="btn_diag_check">Проверить окружение</span></button>
+              <button class="btn btn-outlined" id="btnDiagPytest" data-i18n="btn_diag_pytest">Запустить pytest</button>
+              <button class="btn btn-outlined" id="btnDiagRuff" data-i18n="btn_diag_ruff">Запустить ruff</button>
+              <button class="btn btn-text" id="btnDiagBackendLog"><svg class="ic ic-sm"><use href="#i-terminal"/></svg>backend.log</button>
+              <button class="btn btn-text" id="btnDiagLogsDir"><svg class="ic ic-sm"><use href="#i-folder"/></svg><span data-i18n="btn_diag_logs_dir">Папка logs</span></button>
+              <button class="btn btn-text" id="btnClearDiagLog"><svg class="ic ic-sm"><use href="#i-trash"/></svg><span data-i18n="btn_clear_diag">Очистить</span></button>
+            </div>
+          </div>
+          <div class="card">
+            <pre class="console tall" id="logDiag"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELEGRAM BOT -->
+      <section class="page" id="page-bot">
+        <div class="page-inner">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="bot_card_title">Запуск Telegram-бота</h2>
+                <p class="card-sub" data-i18n="bot_card_sub">Введите токен от @BotFather и API-ключ, созданный в веб-панели</p>
+              </div>
+              <span class="badge neutral" id="botBadge" data-i18n="backend_stopped">остановлен</span>
+            </div>
+            <div class="form-stack">
+              <div class="settings-grid">
+                <div class="tf">
+                  <input id="botToken" type="password" placeholder=" " autocomplete="off">
+                  <label for="botToken" data-i18n="bot_token_label">Токен бота (@BotFather)</label>
+                </div>
+                <div class="tf">
+                  <input id="botApiKey" type="password" placeholder=" " autocomplete="off">
+                  <label for="botApiKey" data-i18n="bot_api_key_label">API-ключ (ds_live_...)</label>
+                </div>
+                <div class="tf">
+                  <input id="botBaseUrl" type="text" placeholder=" ">
+                  <label for="botBaseUrl" data-i18n="bot_base_url_label">API URL (OpenAI-совместимый)</label>
+                </div>
+                <div class="tf">
+                  <input id="botModel" type="text" placeholder=" ">
+                  <label for="botModel" data-i18n="bot_model_label">Модель</label>
+                </div>
+              </div>
+              <div class="tf">
+                <textarea id="botPrompt" placeholder=" "></textarea>
+                <label for="botPrompt" data-i18n="bot_prompt_label">Начальный промпт (system)</label>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-filled" id="btnStartBot"><svg class="ic ic-sm"><use href="#i-play"/></svg><span data-i18n="btn_start_bot">Запустить бота</span></button>
+                <button class="btn btn-tonal" id="btnStopBot"><svg class="ic ic-sm"><use href="#i-stop"/></svg><span data-i18n="btn_stop_bot">Остановить</span></button>
+                <button class="btn btn-text" id="btnClearBotLog"><svg class="ic ic-sm"><use href="#i-trash"/></svg><span data-i18n="btn_clear_bot_log">Очистить лог</span></button>
+              </div>
+              <div class="hint-box">
+                <svg class="ic ic-sm"><use href="#i-info"/></svg>
+                <div data-i18n-html="bot_hint_html">
+                  Создайте бота у <strong>@BotFather</strong> командой <code>/newbot</code>. В группах Telegram по умолчанию (Privacy Mode) не присылает боту обычные сообщения с упоминанием — бот видит только команды и ответы на свои сообщения. Чтобы бот отвечал на @упоминания, отправьте @BotFather команду <code>/setprivacy</code> → выберите бота → <code>Disable</code>, затем удалите и заново добавьте бота в группу (или сделайте его администратором группы). Инлайн-режим включается командой <code>/setinline</code>. Если не хватает библиотек <code>aiogram</code> / <code>openai</code>, появится предупреждение с предложением установить их.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="bot_log_title">Лог бота</h2>
+                <p class="card-sub" data-i18n="bot_log_sub">Вывод процесса Telegram-бота</p>
+              </div>
+            </div>
+            <pre class="console" id="logBot"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="snackbar" class="snackbar" role="status"></div>
+<div id="dialogRoot"></div>
+
+<script>
+(function () {
+  'use strict';
+  const wv = window.chrome && window.chrome.webview;
+  function send(obj) { if (wv) wv.postMessage(obj); }
+
+  const I18N = {
+    ru: {
+      brand_sub: 'Настройка и запуск',
+      nav_home: 'Главная', nav_panel: 'Панель', nav_settings: 'Настройки', nav_guide: 'Инструкция', nav_diag: 'Диагностика', nav_bot: 'Telegram-бот',
+      page_home_title: 'Главная', page_home_sub: 'Сервисы, вход в DeepSeek и журнал',
+      page_panel_title: 'Панель', page_panel_sub: 'Встроенная веб-панель моста',
+      page_settings_title: 'Настройки', page_settings_sub: 'Параметры файла backend\\.env и тема оформления',
+      page_guide_title: 'Инструкция', page_guide_sub: 'Подробное руководство для пользователя',
+      page_diag_title: 'Диагностика', page_diag_sub: 'Проверка окружения и запуск тестов',
+      page_bot_title: 'Telegram-бот', page_bot_sub: 'Быстрый запуск бота с вашим API и токеном',
+      backend_running: 'работает', backend_starting: 'запускается...', backend_stopped: 'остановлен',
+      home_embedded: 'Веб-панель встроена в это окно', home_panel_addr: 'Адрес панели:',
+      btn_start_backend: 'Запустить Backend', btn_stop: 'Остановить', btn_open_panel: 'Открыть панель',
+      btn_login_helper: 'Вход в DeepSeek', btn_open_folder: 'Папка проекта', btn_refresh_checks: 'Обновить проверку',
+      checks_title: 'Окружение', checks_sub: 'Проверка компонентов перед запуском', checks_empty: 'Проверка ещё не выполнялась',
+      backend_log_title: 'Журнал Backend', backend_log_sub: 'Логи сервера в реальном времени', btn_clear: 'Очистить',
+      panel_embedded: 'Встроенная веб-панель', panel_stopped: 'backend не запущен', panel_available: 'панель доступна',
+      panel_starting_badge: 'backend запускается...', btn_refresh: 'Обновить', btn_in_browser: 'В браузере',
+      panel_placeholder_title: 'Панель пока не загружена',
+      panel_placeholder_text: 'Backend не запущен. Нажмите «Запустить Backend» на вкладке «Главная», затем откройте панель снова.',
+      panel_starting_title: 'Backend запускается...', panel_wait: 'Подождите несколько секунд и нажмите «Обновить».',
+      btn_open_in_browser: 'Открыть в браузере',
+      theme_title: 'Тема оформления', theme_sub: 'Цветовая схема Material Design 3 применяется сразу',
+      theme_teal: 'Изумруд', theme_indigo: 'Индиго', theme_amber: 'Янтарь', theme_rose: 'Сакура', theme_graphite: 'Графит (тёмная)',
+      language_title: 'Язык интерфейса', language_sub: 'Русский или English — применяется сразу', lang_ru: 'Русский', lang_en: 'English',
+      env_title: 'Параметры backend\\.env',
+      env_sub: 'Основные настройки моста. Обычно достаточно указать email и пароль администратора.',
+      show_secrets: 'Показать секреты', headless_label: 'Запускать браузер без окна (headless)',
+      btn_save_env: 'Сохранить .env', btn_reload_env: 'Перечитать .env',
+      btn_gen_fernet: 'Сгенерировать ENCRYPTION_KEY', btn_gen_jwt: 'Сгенерировать JWT_SECRET',
+      env_hint_html: 'Файл <code>backend\\.env</code>. Смена <strong>ENCRYPTION_KEY</strong> делает сохранённый <code>storage_state</code> нечитаемым — потребуется повторный вход в DeepSeek.',
+      rate_title: 'Защита аккаунта от бана',
+      rate_sub: 'Общий лимит запросов к DeepSeek для всех API-клиентов и Telegram-бота. При превышении мост отвечает 429 и не отправляет запрос в DeepSeek.',
+      rate_hint: 'Ограничения действуют одновременно: в минуту, в час и в сутки. Не ставьте слишком большие значения — умеренный лимит снижает риск ограничений и бана аккаунта DeepSeek.',
+      rate_rpm_label: 'Запросов в минуту', rate_rph_label: 'Запросов в час', rate_rpd_label: 'Запросов в сутки',
+      diag_card_title: 'Проверка и обслуживание', diag_card_sub: 'Проверьте окружение или запустите тесты. Результат появится ниже.',
+      btn_diag_check: 'Проверить окружение', btn_diag_pytest: 'Запустить pytest', btn_diag_ruff: 'Запустить ruff',
+      btn_diag_logs_dir: 'Папка logs', btn_clear_diag: 'Очистить',
+      bot_card_title: 'Запуск Telegram-бота', bot_card_sub: 'Введите токен от @BotFather и API-ключ, созданный в веб-панели',
+      bot_token_label: 'Токен бота (@BotFather)', bot_api_key_label: 'API-ключ (ds_live_...)',
+      bot_base_url_label: 'API URL (OpenAI-совместимый)', bot_model_label: 'Модель', bot_prompt_label: 'Начальный промпт (system)',
+      btn_start_bot: 'Запустить бота', btn_stop_bot: 'Остановить', btn_clear_bot_log: 'Очистить лог',
+      bot_hint_html: 'Создайте бота у <strong>@BotFather</strong> командой <code>/newbot</code>. В группах Telegram по умолчанию (Privacy Mode) не присылает боту обычные сообщения с упоминанием — бот видит только команды и ответы на свои сообщения. Чтобы бот отвечал на @упоминания, отправьте @BotFather команду <code>/setprivacy</code> → выберите бота → <code>Disable</code>, затем удалите и заново добавьте бота в группу (или сделайте его администратором группы). Инлайн-режим включается командой <code>/setinline</code>. Если не хватает библиотек <code>aiogram</code> / <code>openai</code>, появится предупреждение с предложением установить их.',
+      bot_log_title: 'Лог бота', bot_log_sub: 'Вывод процесса Telegram-бота',
+      btn_cancel: 'Отмена', btn_install: 'Установить', btn_stop_exit: 'Остановить и выйти',
+      libraries_title: 'Недостающие библиотеки', libraries_intro: 'Для работы Telegram-бота не установлены библиотеки:',
+      libraries_will_install: 'Они будут установлены в виртуальное окружение <code>backend\\.venv</code> командой <code>pip install {packages}</code>.',
+      libraries_install_q: 'Установить сейчас?',
+      close_title: 'Остановить сервисы и выйти?',
+      close_text: 'Сейчас запущены: {parts}. При закрытии они будут остановлены.',
+      part_bot: 'Telegram-бот', part_diag: 'диагностика',
+      btn_open_readme: 'Открыть README.md'
+    },
+    en: {
+      brand_sub: 'Setup & launch',
+      nav_home: 'Home', nav_panel: 'Panel', nav_settings: 'Settings', nav_guide: 'Guide', nav_diag: 'Diagnostics', nav_bot: 'Telegram bot',
+      page_home_title: 'Home', page_home_sub: 'Services, DeepSeek login and logs',
+      page_panel_title: 'Panel', page_panel_sub: 'Embedded bridge web panel',
+      page_settings_title: 'Settings', page_settings_sub: 'backend\\.env options and appearance',
+      page_guide_title: 'Guide', page_guide_sub: 'Detailed user guide',
+      page_diag_title: 'Diagnostics', page_diag_sub: 'Environment checks and tests',
+      page_bot_title: 'Telegram bot', page_bot_sub: 'Quick bot launch with your API and token',
+      backend_running: 'running', backend_starting: 'starting...', backend_stopped: 'stopped',
+      home_embedded: 'Web panel is embedded in this window', home_panel_addr: 'Panel address:',
+      btn_start_backend: 'Start Backend', btn_stop: 'Stop', btn_open_panel: 'Open panel',
+      btn_login_helper: 'DeepSeek login', btn_open_folder: 'Project folder', btn_refresh_checks: 'Refresh check',
+      checks_title: 'Environment', checks_sub: 'Pre-flight component check', checks_empty: 'No checks have been run yet',
+      backend_log_title: 'Backend log', backend_log_sub: 'Live server output', btn_clear: 'Clear',
+      panel_embedded: 'Embedded web panel', panel_stopped: 'backend is not running', panel_available: 'panel available',
+      panel_starting_badge: 'backend is starting...', btn_refresh: 'Refresh', btn_in_browser: 'Open in browser',
+      panel_placeholder_title: 'The panel is not loaded yet',
+      panel_placeholder_text: 'Backend is not running. Click “Start Backend” on the Home tab, then reopen the panel.',
+      panel_starting_title: 'Backend is starting...', panel_wait: 'Wait a few seconds and click “Refresh”.',
+      btn_open_in_browser: 'Open in browser',
+      theme_title: 'Appearance theme', theme_sub: 'Material Design 3 color scheme is applied immediately',
+      theme_teal: 'Emerald', theme_indigo: 'Indigo', theme_amber: 'Amber', theme_rose: 'Sakura', theme_graphite: 'Graphite (dark)',
+      language_title: 'Interface language', language_sub: 'Russian or English — applied immediately', lang_ru: 'Русский', lang_en: 'English',
+      env_title: 'backend\\.env settings',
+      env_sub: 'Core bridge settings. Usually you only need to set the administrator email and password.',
+      show_secrets: 'Show secrets', headless_label: 'Run the browser headless (no window)',
+      btn_save_env: 'Save .env', btn_reload_env: 'Reload .env',
+      btn_gen_fernet: 'Generate ENCRYPTION_KEY', btn_gen_jwt: 'Generate JWT_SECRET',
+      env_hint_html: 'File <code>backend\\.env</code>. Changing <strong>ENCRYPTION_KEY</strong> makes the saved <code>storage_state</code> unreadable — you will need to sign in to DeepSeek again.',
+      rate_title: 'Account ban protection',
+      rate_sub: 'Shared request limit to DeepSeek for all API clients and the Telegram bot. When exceeded, the bridge returns 429 and does not send the request to DeepSeek.',
+      rate_hint: 'All limits apply together: per minute, per hour and per day. Do not set them too high — a moderate limit reduces the risk of restrictions and bans on your DeepSeek account.',
+      rate_rpm_label: 'Requests per minute', rate_rph_label: 'Requests per hour', rate_rpd_label: 'Requests per day',
+      diag_card_title: 'Checks & maintenance', diag_card_sub: 'Check the environment or run the tests. The output appears below.',
+      btn_diag_check: 'Check environment', btn_diag_pytest: 'Run pytest', btn_diag_ruff: 'Run ruff',
+      btn_diag_logs_dir: 'logs folder', btn_clear_diag: 'Clear',
+      bot_card_title: 'Run the Telegram bot', bot_card_sub: 'Enter the @BotFather token and the API key created in the web panel',
+      bot_token_label: 'Bot token (@BotFather)', bot_api_key_label: 'API key (ds_live_...)',
+      bot_base_url_label: 'API URL (OpenAI-compatible)', bot_model_label: 'Model', bot_prompt_label: 'System prompt',
+      btn_start_bot: 'Start bot', btn_stop_bot: 'Stop', btn_clear_bot_log: 'Clear log',
+      bot_hint_html: 'Create a bot via <strong>@BotFather</strong> with <code>/newbot</code>. By default Telegram Privacy Mode does not deliver plain messages with @mentions to bots in groups — the bot only receives commands and replies to its messages. To make the bot answer @mentions, send <code>/setprivacy</code> to @BotFather → select the bot → <code>Disable</code>, then remove and re-add the bot to the group (or make it a group administrator). Inline mode is enabled with <code>/setinline</code>. If <code>aiogram</code> / <code>openai</code> are missing, a warning with an install offer appears.',
+      bot_log_title: 'Bot log', bot_log_sub: 'Telegram bot process output',
+      btn_cancel: 'Cancel', btn_install: 'Install', btn_stop_exit: 'Stop and exit',
+      libraries_title: 'Missing libraries', libraries_intro: 'The following libraries required by the Telegram bot are not installed:',
+      libraries_will_install: 'They will be installed into the <code>backend\\.venv</code> virtual environment with <code>pip install {packages}</code>.',
+      libraries_install_q: 'Install now?',
+      close_title: 'Stop services and exit?',
+      close_text: 'Running now: {parts}. They will be stopped when the app closes.',
+      part_bot: 'Telegram bot', part_diag: 'diagnostics',
+      btn_open_readme: 'Open README.md'
+    }
+  };
+
+  const PAGE_META = {
+    home: ['page_home_title', 'page_home_sub'],
+    panel: ['page_panel_title', 'page_panel_sub'],
+    settings: ['page_settings_title', 'page_settings_sub'],
+    guide: ['page_guide_title', 'page_guide_sub'],
+    diag: ['page_diag_title', 'page_diag_sub'],
+    bot: ['page_bot_title', 'page_bot_sub']
+  };
+
+  const state = {
+    page: 'home', theme: 'teal', language: 'ru', fields: [], backendRunning: false, backendPort: 8000,
+    backendPortOpen: false, botRunning: false, diagRunning: false, browsersPath: '',
+    headless: true, bot: { token: '', baseUrl: 'http://127.0.0.1:8000/v1', apiKey: '', model: 'deepseek-chat', systemPrompt: '' },
+    logs: { backend: '', bot: '', diag: '' }, checks: [], showSecrets: false
+  };
+  let guideIndex = 0;
+  let snackTimer = null;
+  const $ = (id) => document.getElementById(id);
+
+  function t(key, vars) {
+    const bundle = I18N[state.language] || I18N.ru;
+    let text = Object.prototype.hasOwnProperty.call(bundle, key) ? bundle[key] : (I18N.ru[key] || key);
+    if (vars) {
+      Object.keys(vars).forEach((name) => { text = text.split('{' + name + '}').join(String(vars[name])); });
+    }
+    return text;
+  }
+
+  function showSnackbar(text, isError) {
+    const el = $('snackbar');
+    el.textContent = text;
+    el.className = 'snackbar show' + (isError ? ' error' : '');
+    if (snackTimer) clearTimeout(snackTimer);
+    snackTimer = setTimeout(() => { el.className = 'snackbar'; }, 4200);
+  }
+
+  function iconSvg(name, cls) {
+    return '<svg class="ic ' + (cls || '') + '"><use href="#i-' + name + '"/></svg>';
+  }
+
+  function setPage(page) {
+    state.page = page;
+    document.querySelectorAll('.page').forEach((el) => el.classList.toggle('active', el.id === 'page-' + page));
+    document.querySelectorAll('.nav-item').forEach((el) => el.classList.toggle('active', el.dataset.page === page));
+    const meta = PAGE_META[page] || PAGE_META.home;
+    $('pageTitle').textContent = t(meta[0]);
+    $('pageSubtitle').textContent = t(meta[1]);
+    if (page === 'panel') updatePanelView();
+    if (page === 'guide') renderGuide();
+  }
+
+  function applyTheme(theme) {
+    const allowed = ['teal', 'indigo', 'amber', 'rose', 'graphite'];
+    state.theme = allowed.includes(theme) ? theme : 'teal';
+    document.documentElement.dataset.theme = state.theme;
+    document.querySelectorAll('.theme-chip').forEach((el) => el.classList.toggle('active', el.dataset.theme === state.theme));
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = state.language;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+    const meta = PAGE_META[state.page] || PAGE_META.home;
+    $('pageTitle').textContent = t(meta[0]);
+    $('pageSubtitle').textContent = t(meta[1]);
+    renderLangChips();
+    renderThemeChips();
+    renderEnvFields();
+    renderChecks();
+    updatePanelView();
+    if (state.page === 'guide') renderGuide();
+    updateStatusTexts();
+  }
+
+  function updateStatusTexts() {
+    const backendLabel = state.backendRunning ? (state.backendPortOpen ? t('backend_running') : t('backend_starting')) : t('backend_stopped');
+    $('homeBackendText').textContent = 'Backend: ' + backendLabel;
+    const bBadge = $('homeBackendBadge');
+    bBadge.textContent = backendLabel;
+    bBadge.className = 'badge ' + (state.backendRunning ? (state.backendPortOpen ? 'ok' : 'warn') : 'neutral');
+    const botBadge = $('botBadge');
+    botBadge.textContent = state.botRunning ? t('backend_running') : t('backend_stopped');
+    botBadge.className = 'badge ' + (state.botRunning ? 'ok' : 'neutral');
+    $('btnStartBackend').disabled = state.backendRunning;
+    $('btnStopBackend').disabled = !state.backendRunning;
+    $('btnPanelStart').disabled = state.backendRunning;
+    $('btnStartBot').disabled = state.botRunning;
+    $('btnStopBot').disabled = !state.botRunning;
+    $('btnDiagPytest').disabled = state.diagRunning;
+    $('btnDiagRuff').disabled = state.diagRunning;
+  }
+
+  function renderChecks() {
+    const host = $('homeChecks');
+    if (!state.checks || state.checks.length === 0) {
+      host.innerHTML = '<div class="empty">' + t('checks_empty') + '</div>';
+      return;
+    }
+    host.innerHTML = '';
+    state.checks.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'check-item' + (item.ok ? '' : ' bad');
+      row.innerHTML = '<span class="' + (item.ok ? 'ok-ic' : 'bad-ic') + '">' + iconSvg(item.ok ? 'check' : 'alert', 'ic-sm') + '</span>';
+      const txt = document.createElement('span');
+      txt.textContent = item.text;
+      row.appendChild(txt);
+      host.appendChild(row);
+    });
+  }
+
+  function renderStatus(msg) {
+    state.backendRunning = !!msg.backendRunning;
+    state.backendPort = msg.backendPort || state.backendPort || 8000;
+    state.botRunning = !!msg.botRunning;
+    state.diagRunning = !!msg.diagRunning;
+    if (typeof msg.backendPortOpen === 'boolean') state.backendPortOpen = msg.backendPortOpen;
+    if (Array.isArray(msg.checks)) state.checks = msg.checks;
+    const port = state.backendPort || 8000;
+    $('homePanelUrl').textContent = 'http://127.0.0.1:' + port + '/';
+    updateStatusTexts();
+    renderChecks();
+    updatePanelView();
+  }
+
+  function updatePanelView() {
+    const port = state.backendPort || 8000;
+    const url = 'http://127.0.0.1:' + port + '/';
+    const frame = $('panelFrame');
+    const placeholder = $('panelPlaceholder');
+    const badge = $('panelStatusBadge');
+    const ready = state.backendRunning && state.backendPortOpen;
+    if (state.backendRunning) {
+      badge.textContent = state.backendPortOpen ? t('panel_available') : t('panel_starting_badge');
+      badge.className = 'badge ' + (state.backendPortOpen ? 'ok' : 'warn');
+    } else {
+      badge.textContent = t('panel_stopped');
+      badge.className = 'badge neutral';
+    }
+    if (ready) {
+      placeholder.style.display = 'none';
+      frame.style.display = 'block';
+      if (frame.dataset.loadedUrl !== url) {
+        frame.dataset.loadedUrl = url;
+        frame.src = url;
+      }
+    } else {
+      placeholder.style.display = 'flex';
+      frame.style.display = 'none';
+      $('panelPlaceholderTitle').textContent = state.backendRunning ? t('panel_starting_title') : t('panel_placeholder_title');
+      $('panelPlaceholderText').textContent = state.backendRunning ? t('panel_wait') : t('panel_placeholder_text');
+      if (frame.dataset.loadedUrl) {
+        frame.dataset.loadedUrl = '';
+        frame.src = 'about:blank';
+      }
+    }
+  }
+
+  function setLog(which, text) {
+    state.logs[which] = text || '';
+    const el = $('log' + which.charAt(0).toUpperCase() + which.slice(1));
+    if (el) {
+      const stick = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+      el.textContent = state.logs[which];
+      if (stick) el.scrollTop = el.scrollHeight;
+    }
+  }
+  function appendLog(which, text) {
+    if (!text) return;
+    setLog(which, (state.logs[which] || '') + text);
+    if (state.logs[which].length > 24000) setLog(which, state.logs[which].slice(-20000));
+  }
+
+  const RATE_FIELDS = {
+    GLOBAL_RATE_LIMIT_RPM: 'rate_rpm_label',
+    GLOBAL_RATE_LIMIT_RPH: 'rate_rph_label',
+    GLOBAL_RATE_LIMIT_RPD: 'rate_rpd_label'
+  };
+
+  function updateSecretTypes() {
+    document.querySelectorAll('#envFields input, #rateFields input').forEach((inp) => {
+      if (inp.dataset.secret === '1') inp.type = state.showSecrets ? 'text' : 'password';
+    });
+  }
+
+  function renderEnvFields() {
+    const host = $('envFields');
+    const rateHost = $('rateFields');
+    host.innerHTML = '';
+    rateHost.innerHTML = '';
+    state.fields.forEach((f) => {
+      const isRate = Object.prototype.hasOwnProperty.call(RATE_FIELDS, f.key);
+      const wrap = document.createElement('div');
+      wrap.className = 'tf';
+      const input = document.createElement('input');
+      input.type = f.secret && !state.showSecrets ? 'password' : 'text';
+      input.value = f.value || '';
+      input.placeholder = ' ';
+      input.id = 'env_' + f.key;
+      input.dataset.key = f.key;
+      input.dataset.secret = f.secret ? '1' : '0';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.title = f.key;
+      if (!f.secret) { input.className = 'mono'; }
+      const label = document.createElement('label');
+      label.htmlFor = input.id;
+      label.textContent = isRate ? t(RATE_FIELDS[f.key]) : f.key;
+      wrap.appendChild(input);
+      wrap.appendChild(label);
+      (isRate ? rateHost : host).appendChild(wrap);
+    });
+    updateSecretTypes();
+  }
+
+  function renderThemeChips() {
+    const host = $('themeGrid');
+    host.innerHTML = '';
+    ['teal', 'indigo', 'amber', 'rose', 'graphite'].forEach((id) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-chip' + (state.theme === id ? ' active' : '');
+      btn.dataset.theme = id;
+      btn.innerHTML = '<span class="swatch" data-t="' + id + '"></span><span>' + t('theme_' + id) + '</span>';
+      btn.addEventListener('click', () => { applyTheme(id); send({ cmd: 'setTheme', theme: id }); });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderLangChips() {
+    const host = $('langGrid');
+    host.innerHTML = '';
+    ['ru', 'en'].forEach((code) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lang-chip' + (state.language === code ? ' active' : '');
+      btn.dataset.lang = code;
+      btn.textContent = t(code === 'ru' ? 'lang_ru' : 'lang_en');
+      btn.addEventListener('click', () => {
+        if (state.language === code) return;
+        state.language = code;
+        applyLanguage();
+        send({ cmd: 'setLanguage', language: code });
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function loadState(msg) {
+    state.fields = msg.fields || [];
+    state.browsersPath = msg.browsersPath || '';
+    state.headless = msg.headless !== false;
+    state.bot = msg.bot || state.bot;
+    state.logs = msg.logs || { backend: '', bot: '', diag: '' };
+    state.theme = msg.theme || 'teal';
+    if (msg.language === 'ru' || msg.language === 'en') state.language = msg.language;
+    applyTheme(state.theme);
+    applyLanguage();
+    $('browsersPath').value = state.browsersPath;
+    $('headlessSw').checked = state.headless;
+    $('botToken').value = state.bot.token || '';
+    $('botBaseUrl').value = state.bot.baseUrl || 'http://127.0.0.1:8000/v1';
+    $('botApiKey').value = state.bot.apiKey || '';
+    $('botModel').value = state.bot.model || 'deepseek-chat';
+    $('botPrompt').value = state.bot.systemPrompt || '';
+    setLog('backend', state.logs.backend || '');
+    setLog('bot', state.logs.bot || '');
+    setLog('diag', state.logs.diag || '');
+    renderStatus(msg);
+  }
+
+  function openDialog(html, onReady) {
+    const root = $('dialogRoot');
+    root.innerHTML = '<div class="scrim"><div class="dialog" role="dialog" aria-modal="true">' + html + '</div></div>';
+    if (onReady) onReady(root);
+  }
+  function closeDialog() { $('dialogRoot').innerHTML = ''; }
+
+  function showLibrariesDialog(libs, packages) {
+    const list = (libs || []).map((x) => '<li><code>' + x + '</code></li>').join('');
+    openDialog(
+      '<h2>' + t('libraries_title') + '</h2>' +
+      '<p>' + t('libraries_intro') + '</p>' +
+      '<ul>' + list + '</ul>' +
+      '<p>' + t('libraries_will_install', { packages: packages || '' }) + '</p>' +
+      '<p>' + t('libraries_install_q') + '</p>' +
+      '<div class="actions"><button class="btn btn-text" id="dlgCancel">' + t('btn_cancel') + '</button><button class="btn btn-filled" id="dlgInstall">' + t('btn_install') + '</button></div>',
+      () => {
+        $('dlgCancel').onclick = closeDialog;
+        $('dlgInstall').onclick = () => { closeDialog(); send({ cmd: 'installBotLibs', packages: packages }); };
+      }
+    );
+  }
+
+  function showCloseDialog(msg) {
+    const parts = [];
+    if (msg.backend) parts.push('Backend');
+    if (msg.bot) parts.push(t('part_bot'));
+    if (msg.diag) parts.push(t('part_diag'));
+    openDialog(
+      '<h2>' + t('close_title') + '</h2>' +
+      '<p>' + t('close_text', { parts: parts.join(', ') }) + '</p>' +
+      '<div class="actions"><button class="btn btn-text" id="dlgCancel">' + t('btn_cancel') + '</button><button class="btn btn-filled" id="dlgLeave">' + t('btn_stop_exit') + '</button></div>',
+      () => {
+        $('dlgCancel').onclick = closeDialog;
+        $('dlgLeave').onclick = () => { closeDialog(); send({ cmd: 'closeApp' }); };
+      }
+    );
+  }
+
+  function handleMessage(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    switch (msg.event) {
+      case 'state': loadState(msg); break;
+      case 'status': renderStatus(msg); break;
+      case 'log':
+        if (msg.which === 'backend' || msg.which === 'bot' || msg.which === 'diag') appendLog(msg.which, msg.text || '');
+        break;
+      case 'cleared':
+        if (msg.which === 'backend' || msg.which === 'bot' || msg.which === 'diag') setLog(msg.which, '');
+        break;
+      case 'toast': showSnackbar(msg.text || '', msg.level === 'error'); break;
+      case 'secret': {
+        const inp = document.querySelector('#envFields input[data-key="' + msg.field + '"]');
+        if (inp) {
+          inp.value = msg.value || '';
+          const f = state.fields.find((x) => x.key === msg.field);
+          if (f) f.value = msg.value || '';
+        }
+        break;
+      }
+      case 'needLibraries': showLibrariesDialog(msg.libs || [], msg.packages || ''); break;
+      case 'confirmClose': showCloseDialog(msg); break;
+      default: break;
+    }
+  }
+  if (wv) wv.addEventListener('message', (e) => handleMessage(e.data));
+
+  /* Navigation */
+  document.querySelectorAll('.nav-item').forEach((btn) => btn.addEventListener('click', () => setPage(btn.dataset.page)));
+
+  /* Home */
+  $('btnStartBackend').addEventListener('click', () => { send({ cmd: 'startBackend' }); });
+  $('btnStopBackend').addEventListener('click', () => { send({ cmd: 'stopBackend' }); });
+  $('btnOpenPanel').addEventListener('click', () => setPage('panel'));
+  $('btnSwagger').addEventListener('click', () => send({ cmd: 'openExternal', target: 'swagger' }));
+  $('btnLoginHelper').addEventListener('click', () => send({ cmd: 'openLoginHelper' }));
+  $('btnOpenFolder').addEventListener('click', () => send({ cmd: 'openExternal', target: 'folder' }));
+  $('btnRefreshChecks').addEventListener('click', () => { send({ cmd: 'refreshChecks' }); });
+  $('btnClearBackendLog').addEventListener('click', () => send({ cmd: 'clearLog', which: 'backend' }));
+
+  /* Panel */
+  $('btnPanelRefresh').addEventListener('click', () => {
+    const frame = $('panelFrame');
+    if (state.backendRunning && state.backendPortOpen) {
+      frame.dataset.loadedUrl = '';
+      updatePanelView();
+    } else {
+      send({ cmd: 'refreshChecks' });
+    }
+  });
+  $('btnPanelBrowser').addEventListener('click', () => send({ cmd: 'openExternal', target: 'panel' }));
+  $('btnPanelExternal').addEventListener('click', () => send({ cmd: 'openExternal', target: 'panel' }));
+  $('btnPanelStart').addEventListener('click', () => send({ cmd: 'startBackend' }));
+
+  /* Settings */
+  $('showSecrets').addEventListener('change', (e) => { state.showSecrets = e.target.checked; updateSecretTypes(); });
+  $('btnSaveSettings').addEventListener('click', () => {
+    const lines = [];
+    document.querySelectorAll('#envFields input, #rateFields input').forEach((inp) => { lines.push(inp.dataset.key + '=' + inp.value); });
+    send({
+      cmd: 'saveSettings', envText: lines.join('\n'), headless: $('headlessSw').checked,
+      browsersPath: $('browsersPath').value.trim()
+    });
+  });
+  $('btnReloadEnv').addEventListener('click', () => send({ cmd: 'reloadEnv' }));
+  $('btnGenFernet').addEventListener('click', () => send({ cmd: 'genSecret', kind: 'fernet' }));
+  $('btnGenJwt').addEventListener('click', () => send({ cmd: 'genSecret', kind: 'jwt' }));
+
+  /* Diagnostics */
+  $('btnDiagCheck').addEventListener('click', () => send({ cmd: 'checkEnv' }));
+  $('btnDiagPytest').addEventListener('click', () => send({ cmd: 'runDiag', tool: 'pytest' }));
+  $('btnDiagRuff').addEventListener('click', () => send({ cmd: 'runDiag', tool: 'ruff' }));
+  $('btnDiagBackendLog').addEventListener('click', () => send({ cmd: 'openExternal', target: 'backendLog' }));
+  $('btnDiagLogsDir').addEventListener('click', () => send({ cmd: 'openExternal', target: 'logsDir' }));
+  $('btnClearDiagLog').addEventListener('click', () => send({ cmd: 'clearLog', which: 'diag' }));
+
+  /* Telegram bot */
+  $('btnStartBot').addEventListener('click', () => send({
+    cmd: 'startBot', token: $('botToken').value.trim(), baseUrl: $('botBaseUrl').value.trim(),
+    apiKey: $('botApiKey').value.trim(), model: $('botModel').value.trim(), systemPrompt: $('botPrompt').value
+  }));
+  $('btnStopBot').addEventListener('click', () => send({ cmd: 'stopBot' }));
+  $('btnClearBotLog').addEventListener('click', () => send({ cmd: 'clearLog', which: 'bot' }));
+
+  /* Guide */
+  const GUIDE = {
+    ru: [
+      { title: 'О проекте', html:
+        '<h2>О проекте</h2>' +
+        '<p><strong>DeepSeek Bridge</strong> — программа-посредник, которая подключает ваш обычный аккаунт DeepSeek к другим приложениям: через API в формате OpenAI и через Telegram-бота. Вы пользуетесь бесплатным веб-чатом DeepSeek, а программа сама передаёт ваши вопросы и возвращает ответы.</p>' +
+        '<h3>Что умеет</h3><ul>' +
+        '<li>Отвечать на вопросы через локальный API (<code>http://127.0.0.1:8000/v1</code>) — его понимают программы, боты и редакторы кода.</li>' +
+        '<li>Показывать ответы, расход запросов и ошибки в веб-панели.</li>' +
+        '<li>Работать как Telegram-бот: текст, фотографии, документы, команды и инлайн-режим.</li>' +
+        '<li>Вести отдельные диалоги для разных пользователей: все сообщения пользователя идут в один постоянный чат DeepSeek, пока он сам не начнёт новый.</li></ul>' +
+        '<h3>Из чего состоит</h3><ul>' +
+        '<li><strong>Backend</strong> — сервер на вашем компьютере (порт 8000). Управляет браузером DeepSeek и хранит данные.</li>' +
+        '<li><strong>Веб-панель</strong> — открывается прямо в этом окне на вкладке «Панель».</li>' +
+        '<li><strong>Telegram-бот</strong> — запускается с вкладки «Telegram-бот».</li></ul>' +
+        '<p>Все данные хранятся только на вашем компьютере: настройки в <code>backend\\.env</code>, база и логи в папке <code>logs</code>.</p>' },
+      { title: 'Первый запуск', html:
+        '<h2>Первый запуск</h2>' +
+        '<p>Выполните шаги по порядку. Это займёт пару минут.</p>' +
+        '<ol class="steps">' +
+        '<li>На вкладке «Главная» нажмите «Обновить проверку». Все пункты должны быть отмечены как выполненные.</li>' +
+        '<li>Откройте «Настройки»: проверьте email и пароль администратора. При необходимости нажмите «Сгенерировать ENCRYPTION_KEY» и «Сгенерировать JWT_SECRET». В блоке «Защита аккаунта от бана» при необходимости измените лимиты запросов. Затем «Сохранить .env».</li>' +
+        '<li>Нажмите «Вход в DeepSeek». В открывшемся окне браузера войдите в свой аккаунт, вернитесь в консоль и нажмите Enter. Это делается один раз.</li>' +
+        '<li>Нажмите «Запустить Backend» и дождитесь статуса «работает».</li>' +
+        '<li>Нажмите «Открыть панель» и войдите в неё с email и паролем из настроек.</li>' +
+        '<li>В панели откройте «Сессии» → у <code>ds-main</code> нажмите «Запустить». Статус должен стать <code>ready</code>.</li>' +
+        '<li>В разделе «API-токены» нажмите «Выпустить токен» и сразу скопируйте ключ <code>ds_live_...</code> — он показывается один раз.</li></ol>' +
+        '<p>Готово! Теперь можно подключать API или запускать Telegram-бота.</p>' },
+      { title: 'Вход в DeepSeek', html:
+        '<h2>Вход в DeepSeek</h2>' +
+        '<h3>Почему это нужно</h3><p>Мост работает через ваш личный аккаунт на сайте chat.deepseek.com. Без входа сессия не сможет отправлять сообщения.</p>' +
+        '<h3>Как войти</h3><ol>' +
+        '<li>Нажмите «Вход в DeepSeek» на вкладке «Главная».</li>' +
+        '<li>В открывшемся окне Chromium войдите в аккаунт и пройдите проверки (капча, код из письма и т.п.).</li>' +
+        '<li>Вернитесь в окно консоли и нажмите Enter. Данные входа зашифруются и сохранятся.</li></ol>' +
+        '<h3>Если DeepSeek просит капчу при отправке сообщения</h3>' +
+        '<p>Откройте панель → «Сессии» → кнопка «Ручной вход / капча». В соседней вкладке решите капчу, затем вернитесь на вкладку «DS Bridge — ручное управление» и нажмите «Сохранить сессию и переподключить». Бот и API продолжат работу без перезапуска.</p>' +
+        '<p>Капча и проверки проходятся только вручную — программа их не обходит.</p>' },
+      { title: 'Панель управления', html:
+        '<h2>Панель управления</h2>' +
+        '<p>Панель открывается на вкладке «Панель» или кнопкой «Открыть панель». Вход — email и пароль администратора из настроек.</p>' +
+        '<h3>Разделы панели</h3><ul>' +
+        '<li><strong>Обзор</strong> — количество запросов, ошибки, скорость ответа и события.</li>' +
+        '<li><strong>Сессии</strong> — ваш аккаунт DeepSeek: «Запустить», «Остановить», «Проверка», «Ручной вход / капча», «Скриншот», «Импорт state», «Удалить». Пауза (cooldown) — задержка между запросами.</li>' +
+        '<li><strong>API-токены</strong> — выпуск ключей <code>ds_live_...</code> с лимитами запросов в минуту (RPM) и в день (RPD). Полный токен виден один раз.</li>' +
+        '<li><strong>Селекторы</strong> — настройка под интерфейс DeepSeek. Обычно менять не нужно.</li>' +
+        '<li><strong>Логи</strong> — история запросов и ошибок, экспорт в CSV.</li>' +
+        '<li><strong>Playground</strong> — чат для проверки токена и модели. История сохраняется, есть кнопки «Очистить сообщения», «Новый чат» и прикрепление файлов.</li></ul>' +
+        '<p>Если токен утёк — сразу отключите его в разделе «API-токены».</p>' },
+      { title: 'Подключение API', html:
+        '<h2>Подключение API</h2>' +
+        '<p>Адрес API: <code>http://127.0.0.1:8000/v1</code><br>Ключ: <code>ds_live_...</code>, выпущенный в разделе «API-токены».</p>' +
+        '<h3>Модели</h3><ul>' +
+        '<li><code>deepseek-chat</code> — обычный быстрый чат.</li>' +
+        '<li><code>deepseek-reasoner</code> — DeepThink: модель рассуждает, итог в <code>content</code>, рассуждения в <code>reasoning_content</code>.</li>' +
+        '<li><code>deepseek-web</code> — режим с поиском в интернете.</li></ul>' +
+        '<h3>Пример на Python</h3>' +
+        '<pre><code>from openai import OpenAI\n\nclient = OpenAI(\n    base_url="http://127.0.0.1:8000/v1",\n    api_key="ds_live_ВАШ_КЛЮЧ",\n)\nanswer = client.chat.completions.create(\n    model="deepseek-chat",\n    messages=[{"role": "user", "content": "Привет!"}],\n)\nprint(answer.choices[0].message.content)</code></pre>' +
+        '<p>Файлы можно прикреплять в Playground кнопкой «Файлы» или в API полем <code>attachments</code> (имя, тип и данные base64).</p>' +
+        '<p>Все запросы с одного IP и одного API-токена автоматически идут в один постоянный чат DeepSeek. Передайте заголовок <code>X-New-Chat: 1</code> (или нажмите «Новый чат» в Playground), чтобы явно создать новый чат.</p>' +
+        '<p>Проверить токен и модель проще всего в разделе «Playground» панели.</p>' },
+      { title: 'Telegram-бот', html:
+        '<h2>Telegram-бот</h2>' +
+        '<h3>Как создать бота (один раз)</h3><ol>' +
+        '<li>В Telegram напишите <strong>@BotFather</strong> команду <code>/newbot</code> и следуйте подсказкам. Скопируйте токен (вида <code>123456:ABC...</code>).</li>' +
+        '<li>Чтобы бот отвечал в группах на @упоминания и сообщения, отправьте @BotFather команду <code>/setprivacy</code> → выберите бота → <code>Disable</code>, затем удалите и заново добавьте бота в группу (или сделайте его администратором группы). Без этого Telegram присылает боту только команды и ответы на его сообщения.</li>' +
+        '<li>Необязательно: <code>/setinline</code> включит инлайн-режим (имя_бота и вопрос в любом чате).</li></ol>' +
+        '<h3>Запуск в программе</h3><ol>' +
+        '<li>В панели, раздел «API-токены», выпустите ключ <code>ds_live_...</code>.</li>' +
+        '<li>На вкладке «Telegram-бот» вставьте токен бота, API-ключ, при желании измените модель и «Начальный промпт (system)».</li>' +
+        '<li>Нажмите «Запустить бота». Если не хватает библиотек <code>aiogram</code> или <code>openai</code>, появится предупреждение со списком — нажмите «Установить».</li></ol>' +
+        '<h3>Что умеет бот</h3><ul>' +
+        '<li>Отвечает реплаем на сообщение, понимает текст, фото и документы.</li>' +
+        '<li>В группе: пишите имя бота (можно без @) или отвечайте на его сообщение.</li>' +
+        '<li>Если ответить на чужое сообщение и позвать бота, он учтёт и его, и ваш вопрос.</li>' +
+        '<li>У каждого пользователя свой отдельный постоянный чат DeepSeek; контекст не сбрасывается по времени — новый чат создаётся только командой <code>/new</code>.</li>' +
+        '<li>Команды: <code>/new</code> — новый чат DeepSeek, <code>/summary</code> — что происходило в чате, <code>/model</code>, <code>/prompt</code>, <code>/help</code>.</li></ul>' },
+      { title: 'Капча и сессии', html:
+        '<h2>Капча и сессии</h2>' +
+        '<h3>Статусы сессии</h3><ul>' +
+        '<li><code>ready</code> — готова принимать запросы.</li>' +
+        '<li><code>busy</code> — выполняет запрос.</li>' +
+        '<li><code>cooldown</code> — пауза между запросами, это нормально.</li>' +
+        '<li><code>needs_attention</code> — нужно ваше действие: вход, капча или проверка безопасности.</li>' +
+        '<li><code>stopped</code> — остановлена, нажмите «Запустить».</li>' +
+        '<li><code>error</code> — ошибка, смотрите «Логи» и <code>logs\\backend.log</code>.</li></ul>' +
+        '<h3>Что делать при needs_attention</h3><ol>' +
+        '<li>Раздел «Сессии» → «Ручной вход / капча».</li>' +
+        '<li>В открывшемся окне перейдите на вкладку DeepSeek и решите капчу или войдите.</li>' +
+        '<li>На вкладке «DS Bridge — ручное управление» нажмите «Сохранить сессию и переподключить».</li></ol>' +
+        '<p>Сессия перезапустится автоматически. Кнопка «Скриншот» показывает текущую страницу DeepSeek, «Проверка» проверяет состояние, «Импорт state» загружает <code>storage_state</code> из Playwright вручную.</p>' },
+      { title: 'Если что-то не так', html:
+        '<h2>Если что-то не так</h2><ul>' +
+        '<li><strong>Backend не запускается.</strong> Откройте журнал на вкладке «Главная» или <code>logs\\backend.log</code>. Чаще всего занят порт 8000 — смените <code>APP_PORT</code> в настройках на 8001 и перезапустите.</li>' +
+        '<li><strong>API отвечает 401.</strong> Неверный или отключённый токен — выпустите новый в панели.</li>' +
+        '<li><strong>API отвечает 429 «Global request limit exceeded».</strong> Сработал общий лимит запросов для защиты аккаунта. Подождите или увеличьте лимиты на вкладке «Настройки» → «Защита аккаунта от бана».</li>' +
+        '<li><strong>Ответ 502/503 «DeepSeek returned an empty response» или session_needs_attention.</strong> Откройте «Сессии», пройдите «Ручной вход / капча», затем «Запустить».</li>' +
+        '<li><strong>Бот молчит в группе.</strong> Проверьте Privacy Mode: @BotFather → <code>/setprivacy</code> → <code>Disable</code>, затем удалите и заново добавьте бота в группу (или сделайте администратором). Либо отвечайте на сообщение бота — такие сообщения доставляются всегда.</li>' +
+        '<li><strong>Бот не запускается.</strong> Откройте «Лог бота» на вкладке «Telegram-бот»; убедитесь, что Backend запущен и сессия <code>ds-main</code> в статусе <code>ready</code>.</li>' +
+        '<li><strong>Панель не открывается.</strong> Проверьте, что Backend запущен, нажмите «Обновить» или «В браузере».</li>' +
+        '<li><strong>Проверка кода.</strong> Вкладка «Диагностика» → «Запустить pytest», результат появится в этом же окне.</li></ul>' },
+      { title: 'Безопасность', html:
+        '<h2>Безопасность</h2><ul>' +
+        '<li>API-токены <code>ds_live_</code> хранятся в базе только как SHA-256 хэш: восстановить токен из базы нельзя.</li>' +
+        '<li>Данные входа DeepSeek (<code>storage_state</code>) шифруются ключом Fernet из <code>backend\\.env</code>.</li>' +
+        '<li>Не передавайте файл <code>backend\\.env</code> и базу данных другим людям.</li>' +
+        '<li>Глобальные лимиты запросов (вкладка «Настройки» → «Защита аккаунта от бана»): ограничивают общее число запросов в минуту, час и сутки, чтобы не получить бан аккаунта DeepSeek.</li>' +
+        '<li>При смене <code>ENCRYPTION_KEY</code> старые данные входа перестанут расшифровываться — понадобится войти в DeepSeek заново.</li>' +
+        '<li>Не открывайте порт 8000 в интернет без защиты: API рассчитан на локальную работу.</li>' +
+        '<li>Делайте резервную копию папки <code>backend\\data</code> и файла <code>backend\\.env</code>.</li>' +
+        '<li>Программа не обходит капчу и проверки DeepSeek: их проходит человек вручную.</li></ul>' }
+    ],
+    en: [
+      { title: 'About the project', html:
+        '<h2>About the project</h2>' +
+        '<p><strong>DeepSeek Bridge</strong> connects your regular DeepSeek account to other applications: through an OpenAI-compatible API and a Telegram bot. You keep using the free DeepSeek web chat while the app forwards your questions and returns the answers.</p>' +
+        '<h3>What it does</h3><ul>' +
+        '<li>Answers questions through a local API (<code>http://127.0.0.1:8000/v1</code>) that apps, bots and code editors understand.</li>' +
+        '<li>Shows responses, request usage and errors in the web panel.</li>' +
+        '<li>Works as a Telegram bot: text, photos, documents, commands and inline mode.</li>' +
+        '<li>Keeps a separate conversation per user: all messages from one user go into one persistent DeepSeek chat until they start a new one.</li></ul>' +
+        '<h3>Components</h3><ul>' +
+        '<li><strong>Backend</strong> — a server on your computer (port 8000) that controls the DeepSeek browser and stores data.</li>' +
+        '<li><strong>Web panel</strong> — opens inside this window on the “Panel” tab.</li>' +
+        '<li><strong>Telegram bot</strong> — launched from the “Telegram bot” tab.</li></ul>' +
+        '<p>All data stays on your computer: settings in <code>backend\\.env</code>, the database and logs in the <code>logs</code> folder.</p>' },
+      { title: 'First launch', html:
+        '<h2>First launch</h2>' +
+        '<p>Follow the steps in order. It takes a couple of minutes.</p>' +
+        '<ol class="steps">' +
+        '<li>On the “Home” tab click “Refresh check”. Every item should be marked as passed.</li>' +
+        '<li>Open “Settings”: check the administrator email and password. If needed, click “Generate ENCRYPTION_KEY” and “Generate JWT_SECRET”. Adjust request limits in the “Account ban protection” block if necessary. Then click “Save .env”.</li>' +
+        '<li>Click “DeepSeek login”. Sign in to your account in the browser window that opens, return to the console and press Enter. This is done once.</li>' +
+        '<li>Click “Start Backend” and wait for the “running” status.</li>' +
+        '<li>Click “Open panel” and sign in with the email and password from the settings.</li>' +
+        '<li>In the panel open “Sessions” → click “Start” next to <code>ds-main</code>. The status should become <code>ready</code>.</li>' +
+        '<li>In “API tokens” click “Create token” and copy the <code>ds_live_...</code> key immediately — it is shown only once.</li></ol>' +
+        '<p>Done! You can now connect the API or start the Telegram bot.</p>' },
+      { title: 'DeepSeek login', html:
+        '<h2>DeepSeek login</h2>' +
+        '<h3>Why it is needed</h3><p>The bridge works through your personal account at chat.deepseek.com. Without signing in, the session cannot send messages.</p>' +
+        '<h3>How to sign in</h3><ol>' +
+        '<li>Click “DeepSeek login” on the “Home” tab.</li>' +
+        '<li>Sign in to your account in the Chromium window and complete any checks (captcha, email code, etc.).</li>' +
+        '<li>Return to the console window and press Enter. The login data is encrypted and saved.</li></ol>' +
+        '<h3>If DeepSeek asks for a captcha while sending a message</h3>' +
+        '<p>Open the panel → “Sessions” → “Manual login / captcha”. Solve the captcha in the adjacent tab, then return to the “DS Bridge — manual control” tab and click “Save session and reconnect”. The bot and API keep working without a restart.</p>' +
+        '<p>Captchas and security checks are completed manually — the app does not bypass them.</p>' },
+      { title: 'Control panel', html:
+        '<h2>Control panel</h2>' +
+        '<p>The panel opens on the “Panel” tab or via the “Open panel” button. Sign in with the administrator email and password from the settings.</p>' +
+        '<h3>Panel sections</h3><ul>' +
+        '<li><strong>Overview</strong> — request counts, errors, response speed and events.</li>' +
+        '<li><strong>Sessions</strong> — your DeepSeek account: “Start”, “Stop”, “Check”, “Manual login / captcha”, “Screenshot”, “Import state”, “Delete”. Cooldown is the delay between requests.</li>' +
+        '<li><strong>API tokens</strong> — create <code>ds_live_...</code> keys with per-minute (RPM) and per-day (RPD) limits. The full token is shown once.</li>' +
+        '<li><strong>Selectors</strong> — tweak the DeepSeek UI selectors. Usually no changes are needed.</li>' +
+        '<li><strong>Logs</strong> — request and error history, CSV export.</li>' +
+        '<li><strong>Playground</strong> — chat to test a token and a model. History is kept; there are “Clear messages”, “New chat” and file attachment buttons.</li></ul>' +
+        '<p>If a token leaks, disable it immediately in “API tokens”.</p>' },
+      { title: 'API connection', html:
+        '<h2>API connection</h2>' +
+        '<p>API address: <code>http://127.0.0.1:8000/v1</code><br>Key: <code>ds_live_...</code> created in “API tokens”.</p>' +
+        '<h3>Models</h3><ul>' +
+        '<li><code>deepseek-chat</code> — regular fast chat.</li>' +
+        '<li><code>deepseek-reasoner</code> — DeepThink: the model reasons first, the answer is in <code>content</code>, reasoning is in <code>reasoning_content</code>.</li>' +
+        '<li><code>deepseek-web</code> — web search mode.</li></ul>' +
+        '<h3>Python example</h3>' +
+        '<pre><code>from openai import OpenAI\n\nclient = OpenAI(\n    base_url="http://127.0.0.1:8000/v1",\n    api_key="ds_live_YOUR_KEY",\n)\nanswer = client.chat.completions.create(\n    model="deepseek-chat",\n    messages=[{"role": "user", "content": "Hello!"}],\n)\nprint(answer.choices[0].message.content)</code></pre>' +
+        '<p>Attach files in Playground with the “Files” button or via the API <code>attachments</code> field (name, MIME type and base64 data).</p>' +
+        '<p>All requests from the same IP and the same API token automatically go into one persistent DeepSeek chat. Send the <code>X-New-Chat: 1</code> header (or click “New chat” in Playground) to explicitly start a new chat.</p>' +
+        '<p>The easiest way to test a token and a model is the “Playground” section of the panel.</p>' },
+      { title: 'Telegram bot', html:
+        '<h2>Telegram bot</h2>' +
+        '<h3>Create a bot (once)</h3><ol>' +
+        '<li>In Telegram send <strong>@BotFather</strong> the command <code>/newbot</code> and follow the prompts. Copy the token (like <code>123456:ABC...</code>).</li>' +
+        '<li>To make the bot answer @mentions and messages in groups, send @BotFather <code>/setprivacy</code> → select the bot → <code>Disable</code>, then remove and re-add the bot to the group (or make it a group administrator). Without this Telegram only sends the bot commands and replies to its messages.</li>' +
+        '<li>Optional: <code>/setinline</code> enables inline mode (bot name and question in any chat).</li></ol>' +
+        '<h3>Launch in the app</h3><ol>' +
+        '<li>In the panel, “API tokens”, create a <code>ds_live_...</code> key.</li>' +
+        '<li>On the “Telegram bot” tab paste the bot token, the API key, and optionally change the model and the system prompt.</li>' +
+        '<li>Click “Start bot”. If <code>aiogram</code> or <code>openai</code> is missing, a warning with the list appears — click “Install”.</li></ol>' +
+        '<h3>What the bot can do</h3><ul>' +
+        '<li>Replies to the triggering message; understands text, photos and documents.</li>' +
+        '<li>In a group: write the bot name (with or without @) or reply to its message.</li>' +
+        '<li>If you reply to someone else’s message and call the bot, it uses both that message and your question.</li>' +
+        '<li>Every user has a separate persistent DeepSeek chat; context does not expire by time — a new chat is created only by <code>/new</code>.</li>' +
+        '<li>Commands: <code>/new</code> — new DeepSeek chat, <code>/summary</code> — recap of the chat, <code>/model</code>, <code>/prompt</code>, <code>/help</code>.</li></ul>' },
+      { title: 'Captcha and sessions', html:
+        '<h2>Captcha and sessions</h2>' +
+        '<h3>Session statuses</h3><ul>' +
+        '<li><code>ready</code> — ready to accept requests.</li>' +
+        '<li><code>busy</code> — processing a request.</li>' +
+        '<li><code>cooldown</code> — pause between requests, this is normal.</li>' +
+        '<li><code>needs_attention</code> — action required: login, captcha or a security check.</li>' +
+        '<li><code>stopped</code> — stopped, click “Start”.</li>' +
+        '<li><code>error</code> — error, see “Logs” and <code>logs\\backend.log</code>.</li></ul>' +
+        '<h3>What to do on needs_attention</h3><ol>' +
+        '<li>“Sessions” → “Manual login / captcha”.</li>' +
+        '<li>In the opened window switch to the DeepSeek tab and solve the captcha or sign in.</li>' +
+        '<li>On the “DS Bridge — manual control” tab click “Save session and reconnect”.</li></ol>' +
+        '<p>The session restarts automatically. “Screenshot” shows the current DeepSeek page, “Check” verifies the state, “Import state” loads a Playwright <code>storage_state</code> manually.</p>' },
+      { title: 'Troubleshooting', html:
+        '<h2>Troubleshooting</h2><ul>' +
+        '<li><strong>Backend does not start.</strong> Open the log on the “Home” tab or <code>logs\\backend.log</code>. Most often port 8000 is busy — change <code>APP_PORT</code> in the settings to 8001 and restart.</li>' +
+        '<li><strong>API returns 401.</strong> Invalid or disabled token — create a new one in the panel.</li>' +
+        '<li><strong>API returns 429 “Global request limit exceeded”.</strong> The shared request limit protecting the account was triggered. Wait or raise the limits on the “Settings” tab → “Account ban protection”.</li>' +
+        '<li><strong>502/503 “DeepSeek returned an empty response” or session_needs_attention.</strong> Open “Sessions”, complete “Manual login / captcha”, then click “Start”.</li>' +
+        '<li><strong>The bot is silent in a group.</strong> Check Privacy Mode: @BotFather → <code>/setprivacy</code> → <code>Disable</code>, then remove and re-add the bot to the group (or make it an administrator). Alternatively reply to a bot message — replies are always delivered.</li>' +
+        '<li><strong>The bot does not start.</strong> Open “Bot log” on the “Telegram bot” tab; make sure Backend is running and the <code>ds-main</code> session is <code>ready</code>.</li>' +
+        '<li><strong>The panel does not open.</strong> Make sure Backend is running, click “Refresh” or “Open in browser”.</li>' +
+        '<li><strong>Code check.</strong> “Diagnostics” tab → “Run pytest”; the output appears in the same window.</li></ul>' },
+      { title: 'Security', html:
+        '<h2>Security</h2><ul>' +
+        '<li><code>ds_live_</code> API tokens are stored in the database only as SHA-256 hashes: a token cannot be recovered from the database.</li>' +
+        '<li>DeepSeek login data (<code>storage_state</code>) is encrypted with the Fernet key from <code>backend\\.env</code>.</li>' +
+        '<li>Do not share <code>backend\\.env</code> or the database with other people.</li>' +
+        '<li>Global request limits (“Settings” tab → “Account ban protection”) cap the total number of requests per minute, hour and day to protect your DeepSeek account from a ban.</li>' +
+        '<li>Changing <code>ENCRYPTION_KEY</code> makes the saved login data unreadable — you will need to sign in to DeepSeek again.</li>' +
+        '<li>Do not expose port 8000 to the internet without protection: the API is designed for local use.</li>' +
+        '<li>Back up the <code>backend\\data</code> folder and the <code>backend\\.env</code> file.</li>' +
+        '<li>The app does not bypass captchas or DeepSeek security checks: a human completes them manually.</li></ul>' }
+    ]
+  };
+
+  function renderGuideNav() {
+    const host = $('guideNav');
+    host.innerHTML = '';
+    const sections = GUIDE[state.language] || GUIDE.ru;
+    sections.forEach((sec, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'guide-tab' + (i === guideIndex ? ' active' : '');
+      btn.innerHTML = '<span class="guide-num">' + (i + 1) + '</span><span>' + sec.title + '</span>';
+      btn.addEventListener('click', () => { guideIndex = i; renderGuide(); });
+      host.appendChild(btn);
+    });
+  }
+  function renderGuide() {
+    const sections = GUIDE[state.language] || GUIDE.ru;
+    if (guideIndex >= sections.length) guideIndex = 0;
+    renderGuideNav();
+    $('guideArticle').innerHTML = sections[guideIndex].html +
+      (guideIndex === 0 ? '<div style="margin-top:18px;"><button class="btn btn-tonal btn-sm" id="btnGuideReadme"><svg class="ic ic-sm"><use href="#i-folder"/></svg>' + t('btn_open_readme') + '</button></div>' : '');
+    const btn = $('btnGuideReadme');
+    if (btn) btn.addEventListener('click', () => send({ cmd: 'openExternal', target: 'readme' }));
+  }
+
+  applyLanguage();
+  setPage('home');
+  if (wv) send({ cmd: 'getState' });
+})();
+</script>
+</body>
+</html>

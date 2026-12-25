@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Mock DeepSeek</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 12px; background: #f7f7f8; }
+  #topbar { display: flex; gap: 12px; margin-bottom: 12px; }
+  .ctrl { padding: 6px 10px; border: 1px solid #888; border-radius: 6px; cursor: pointer; user-select: none; background: #fff; }
+  .ctrl[aria-pressed="true"] { background: #cfe8ff; border-color: #2b6cb0; }
+  #messages { max-width: 720px; margin: 0 auto; padding-bottom: 140px; }
+  .user-bubble { background: #dbeafe; padding: 8px 10px; border-radius: 8px; margin: 8px 0; white-space: pre-wrap; }
+  .assistant-turn { margin: 8px 0; }
+  .ds-think-content { background: #eef2ff; color: #3730a3; padding: 8px; border-radius: 8px; margin-bottom: 6px; white-space: pre-wrap; }
+  .ds-markdown { background: #fff; padding: 8px 10px; border-radius: 8px; white-space: pre-wrap; border: 1px solid #e2e8f0; }
+  #composer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 8px; padding: 11px; background: #fff; border-top: 1px solid #ddd; }
+  #chat-input { flex: 1; height: 56px; font-size: 14px; padding: 6px; resize: none; }
+  #stop-btn { position: fixed; bottom: 84px; right: 24px; }
+  #alerts { color: #b91c1c; }
+  #attachments { display: flex; gap: 8px; position: fixed; bottom: 86px; left: 12px; flex-wrap: wrap; }
+  .attachment-preview { background: #e0f2fe; border: 1px solid #7dd3fc; border-radius: 6px; padding: 3px 8px; font-size: 12px; }
+  .challenge, .limit { padding: 10px; margin: 8px 0; background: #fee2e2; border: 1px solid #ef4444; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <div id="topbar">
+    <div role="button" id="new-chat" class="ctrl">New chat</div>
+    <div role="button" id="deepthink-toggle" class="ctrl" aria-pressed="false">DeepThink</div>
+    <div role="button" id="search-toggle" class="ctrl" aria-pressed="false">Search</div>
+  </div>
+  <div id="alerts"></div>
+  <div id="attachments"></div>
+  <div id="messages"></div>
+  <form id="composer">
+    <textarea id="chat-input" placeholder="Message DeepSeek"></textarea>
+    <input type="file" id="file-input" multiple style="display:none">
+    <div style="width: fit-content;">
+      <div role="button" id="send-btn" class="ds-button ds-button--primary ds-button--filled ds-button--circle ds-button--m ds-button--icon-relative-m" tabindex="0">
+        <div class="ds-button__background"></div>
+        <div class="ds-button__icon ds-button__icon--last-child">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 15V1M1 8l7-7 7 7" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+      </div>
+    </div>
+  </form>
+  <button id="stop-btn" aria-label="Stop generating" style="display:none">Stop</button>
+
+<script>
+(function () {
+  const form = document.getElementById('composer');
+  const textarea = document.getElementById('chat-input');
+  const messagesEl = document.getElementById('messages');
+  const alertsEl = document.getElementById('alerts');
+  const stopBtn = document.getElementById('stop-btn');
+  const deepthinkToggle = document.getElementById('deepthink-toggle');
+  const searchToggle = document.getElementById('search-toggle');
+  const newChatBtn = document.getElementById('new-chat');
+  const fileInput = document.getElementById('file-input');
+  const attachmentsEl = document.getElementById('attachments');
+  let generating = false;
+  let currentAbort = null;
+  let pendingFiles = [];
+
+  function showStop() { stopBtn.style.display = 'inline-block'; generating = true; }
+  function hideStop() { stopBtn.style.display = 'none'; generating = false; }
+  function setPressed(el, value) { el.setAttribute('aria-pressed', value ? 'true' : 'false'); }
+
+  fileInput.addEventListener('change', async function () {
+    const files = Array.from(fileInput.files || []);
+    for (const file of files) {
+      let text = '';
+      try { text = await file.text(); } catch (e) { text = ''; }
+      pendingFiles.push({ name: file.name, text: text });
+      const chip = document.createElement('div');
+      chip.className = 'attachment-preview';
+      chip.setAttribute('data-attachment', '1');
+      chip.textContent = file.name;
+      attachmentsEl.appendChild(chip);
+    }
+    fileInput.value = '';
+  });
+
+  deepthinkToggle.addEventListener('click', function () {
+    const next = deepthinkToggle.getAttribute('aria-pressed') !== 'true';
+    setPressed(deepthinkToggle, next);
+    if (next) setPressed(searchToggle, false);
+  });
+  searchToggle.addEventListener('click', function () {
+    const next = searchToggle.getAttribute('aria-pressed') !== 'true';
+    setPressed(searchToggle, next);
+    if (next) setPressed(deepthinkToggle, false);
+  });
+  newChatBtn.addEventListener('click', function () {
+    if (currentAbort) { try { currentAbort.abort(); } catch (e) {} currentAbort = null; }
+    messagesEl.innerHTML = '';
+    alertsEl.innerHTML = '';
+    pendingFiles = [];
+    attachmentsEl.innerHTML = '';
+    hideStop();
+  });
+
+  function currentMode() {
+    if (deepthinkToggle.getAttribute('aria-pressed') === 'true') return 'reasoner';
+    if (searchToggle.getAttribute('aria-pressed') === 'true') return 'web';
+    return 'chat';
+  }
+
+  function addUserBubble(text) {
+    const div = document.createElement('div');
+    div.className = 'user-bubble';
+    div.textContent = text;
+    messagesEl.appendChild(div);
+  }
+
+  function createAssistantTurn() {
+    const turn = document.createElement('div');
+    turn.className = 'assistant-turn';
+    const think = document.createElement('div');
+    think.className = 'ds-think-content';
+    think.setAttribute('data-reasoning', 'true');
+    think.style.display = 'none';
+    const content = document.createElement('div');
+    content.className = 'ds-markdown';
+    content.setAttribute('data-message-role', 'assistant');
+    turn.appendChild(think);
+    turn.appendChild(content);
+    messagesEl.appendChild(turn);
+    return { think: think, content: content };
+  }
+
+  function handleSpecial(prompt) {
+    if (prompt.indexOf('__LOGIN_REQUIRED__') !== -1) {
+      const inp = document.createElement('input');
+      inp.type = 'password';
+      inp.id = 'login-password';
+      inp.placeholder = 'Password';
+      alertsEl.appendChild(inp);
+      const btn = document.createElement('button');
+      btn.textContent = 'Log in';
+      alertsEl.appendChild(btn);
+      return true;
+    }
+    if (prompt.indexOf('__CHALLENGE__') !== -1) {
+      const box = document.createElement('div');
+      box.className = 'challenge';
+      box.textContent = 'Verify you are human';
+      alertsEl.appendChild(box);
+      return true;
+    }
+    if (prompt.indexOf('__RATE_LIMIT__') !== -1) {
+      const box = document.createElement('div');
+      box.className = 'limit';
+      box.textContent = 'The server is busy, please try again later';
+      alertsEl.appendChild(box);
+      return true;
+    }
+    return false;
+  }
+
+  function renderMarkdown(el, text) {
+    // Minimal markdown renderer for the mock: paragraphs + fenced code blocks
+    // with a DeepSeek-like code banner (language label + "Copy code" button)
+    // that must NOT leak into the extracted message text.
+    const parts = [];
+    const re = /```([\w+#.-]*)\n([\s\S]*?)(?:```|$)/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) parts.push({ type: 'text', text: text.slice(last, m.index) });
+      parts.push({ type: 'code', lang: m[1] || 'text', code: m[2].replace(/\n$/, '') });
+      last = re.lastIndex;
+    }
+    if (last < text.length) parts.push({ type: 'text', text: text.slice(last) });
+    el.innerHTML = '';
+    for (const part of parts) {
+      if (part.type === 'text') {
+        if (part.text) {
+          const div = document.createElement('div');
+          div.textContent = part.text;
+          el.appendChild(div);
+        }
+      } else {
+        const block = document.createElement('div');
+        block.className = 'md-code-block';
+        const banner = document.createElement('div');
+        banner.className = 'md-code-block-banner-wrap';
+        const inner = document.createElement('div');
+        inner.className = 'md-code-block-banner';
+        const lang = document.createElement('span');
+        lang.textContent = part.lang;
+        inner.appendChild(lang);
+        const copy = document.createElement('div');
+        copy.textContent = 'Copy code';
+        copy.setAttribute('role', 'button');
+        inner.appendChild(copy);
+        banner.appendChild(inner);
+        const pre = document.createElement('pre');
+        const code = document.createElement('code');
+        code.className = 'language-' + part.lang;
+        code.textContent = part.code;
+        pre.appendChild(code);
+        block.appendChild(banner);
+        block.appendChild(pre);
+        el.appendChild(block);
+      }
+    }
+  }
+
+  function domOnlyGeneration(prompt, els) {
+    const full = 'Вот пример кода:\n```python\nprint("DOM")\n```\nГотово.';
+    return new Promise(function (resolve) {
+      let index = 0;
+      const timer = setInterval(function () {
+        index = Math.min(full.length, index + 4);
+        renderMarkdown(els.content, full.slice(0, index));
+        if (index >= full.length) {
+          clearInterval(timer);
+          hideStop();
+          resolve();
+        }
+      }, 60);
+    });
+  }
+
+  function renderResponseDoc(resp, els) {
+    const fragments = (resp && resp.fragments) || [];
+    let think = '';
+    let content = '';
+    let widgetText = '';
+    for (const frag of fragments) {
+      if (frag.type === 'THINK') think += frag.content || '';
+      else if (frag.type === 'RESPONSE') content += frag.content || '';
+      else if (frag.type === 'SEARCH') widgetText += frag.content || '';
+    }
+    if (resp && resp.thinking_content) think += resp.thinking_content;
+    if (resp && resp.content) content += resp.content;
+    if (think) {
+      els.think.style.display = 'block';
+      els.think.textContent = think;
+    }
+    renderMarkdown(els.content, content);
+    if (widgetText) {
+      let widget = document.getElementById('ui-widget');
+      if (!widget) {
+        widget = document.createElement('div');
+        widget.id = 'ui-widget';
+        widget.className = 'ui-widget';
+        alertsEl.appendChild(widget);
+      }
+      widget.textContent = widgetText;
+    }
+  }
+
+  async function streamFromServer(prompt, els) {
+    const controller = new AbortController();
+    currentAbort = controller;
+    try {
+      const response = await fetch('/api/v0/chat/completion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: prompt, mode: currentMode() }),
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        const box = document.createElement('div');
+        box.className = 'limit';
+        box.textContent = 'The server is busy, please try again later';
+        alertsEl.appendChild(box);
+        return;
+      }
+      // Minimal DeepSeek JSON-patch SSE client: snapshot + patches.
+      let resp = { fragments: [] };
+      let prevPath = '';
+      let prevOp = 'SET';
+      let currentEvent = null;
+      const applyPayload = function (eventName, parsed) {
+        if (['ready', 'title', 'update_session', 'update_parent_message', 'update_file', 'toast', 'hint', 'close', 'finish'].indexOf(eventName) !== -1) return;
+        if (parsed && parsed.v && parsed.v.response) {
+          resp = parsed.v.response;
+          prevPath = '';
+          prevOp = 'SET';
+          renderResponseDoc(resp, els);
+          return;
+        }
+        if (!parsed || !('v' in parsed || 'p' in parsed || 'o' in parsed)) return;
+        const path = parsed.p !== undefined ? parsed.p : prevPath;
+        const op = String(parsed.o !== undefined ? parsed.o : prevOp).toUpperCase();
+        const val = parsed.v;
+        prevPath = path;
+        prevOp = op;
+        if (path === 'response/status') return;
+        if (path === 'response/fragments' && op === 'APPEND' && Array.isArray(val)) {
+          resp.fragments = (resp.fragments || []).concat(val);
+          renderResponseDoc(resp, els);
+          return;
+        }
+        const match = /^response\/fragments\/(-?\d+)\/content$/.exec(path || '');
+        if (match && op === 'APPEND') {
+          const arr = resp.fragments || [];
+          let idx = parseInt(match[1], 10);
+          if (idx < 0) idx = arr.length + idx;
+          if (arr[idx]) {
+            arr[idx].content = (arr[idx].content || '') + String(val);
+            renderResponseDoc(resp, els);
+          }
+          return;
+        }
+        if (path === 'response/content' && op === 'APPEND') {
+          resp.content = (resp.content || '') + String(val);
+          renderResponseDoc(resp, els);
+          return;
+        }
+        if (path === 'response/thinking_content' && op === 'APPEND') {
+          resp.thinking_content = (resp.thinking_content || '') + String(val);
+          renderResponseDoc(resp, els);
+        }
+      };
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      while (true) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        buffer += decoder.decode(chunk.value, { stream: true });
+        let nl;
+        while ((nl = buffer.indexOf('\n')) !== -1) {
+          const line = buffer.slice(0, nl).trim();
+          buffer = buffer.slice(nl + 1);
+          if (!line) { currentEvent = null; continue; }
+          if (line.indexOf('event:') === 0) { currentEvent = line.slice(6).trim().toLowerCase(); continue; }
+          if (line.indexOf('data:') !== 0) continue;
+          const payload = line.slice(5).trim();
+          if (!payload || payload === '[DONE]') continue;
+          let parsed;
+          try { parsed = JSON.parse(payload); } catch (e) { continue; }
+          applyPayload(currentEvent, parsed);
+        }
+      }
+    } finally {
+      currentAbort = null;
+    }
+  }
+
+  async function sendPrompt(prompt) {
+    addUserBubble(prompt);
+    const fileContext = pendingFiles.map(function (f) {
+      return '[Файл: ' + f.name + ']\n' + f.text;
+    }).join('\n\n');
+    pendingFiles = [];
+    attachmentsEl.innerHTML = '';
+    if (handleSpecial(prompt)) return;
+    const serverPrompt = fileContext ? (fileContext + '\n\n' + prompt) : prompt;
+    const els = createAssistantTurn();
+    showStop();
+    try {
+      if (prompt.indexOf('__DOM_ONLY__') !== -1) {
+        await domOnlyGeneration(prompt, els);
+      } else {
+        await streamFromServer(serverPrompt, els);
+      }
+    } finally {
+      hideStop();
+    }
+  }
+
+  document.getElementById('send-btn').addEventListener('click', function () {
+    if (generating) return;
+    if (typeof form.requestSubmit === 'function') form.requestSubmit();
+    else form.dispatchEvent(new Event('submit', { cancelable: true }));
+  });
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (generating) return;
+    const prompt = textarea.value;
+    if (!prompt.trim()) return;
+    textarea.value = '';
+    await sendPrompt(prompt);
+  });
+})();
+</script>
+</body>
+</html>
