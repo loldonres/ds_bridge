@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -36,6 +37,20 @@ from app.services.session_service import (
 )
 
 logger = logging.getLogger("app.main")
+
+
+def frontend_dist_path() -> Path:
+    """Locate the built dashboard in source checkouts and PyInstaller bundles."""
+    candidates: list[Path] = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if getattr(sys, "frozen", False) and meipass:
+        candidates.append(Path(meipass) / "frontend" / "dist")
+        candidates.append(Path(sys.executable).resolve().parent / "frontend" / "dist")
+    candidates.append(Path(__file__).resolve().parents[2] / "frontend" / "dist")
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return candidates[-1]
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -158,7 +173,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # Built web dashboard (frontend/dist) is served by the backend itself, so the
     # panel works inside the desktop setup tool (WebView2) without a dev server.
-    frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    frontend_dist = frontend_dist_path()
     if frontend_dist.is_dir():
         assets_dir = frontend_dist / "assets"
         if assets_dir.is_dir():

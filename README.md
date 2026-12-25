@@ -68,10 +68,47 @@ backend/                 FastAPI app, Playwright bridge, Telegram bot, tests
   tests/                 pytest suite with a local mock DeepSeek SPA and SSE server
 frontend/                React + TypeScript + Vite + Tailwind dashboard
 setup_tool/              Windows setup app: main.c, ui/, build.bat, WebView2 SDK
+packaging/               Portable single-file launcher and PyInstaller spec
+.github/workflows/       CI: builds portable Windows / Linux / macOS releases
 .env.example             Configuration template
 docker-compose.yml       Optional Docker deployment
 README.md                English documentation
 README.ru.md             Russian documentation
+```
+
+## Portable builds
+
+Prebuilt single-file executables are published on the [Releases](https://github.com/loldonres/ds_bridge/releases) page:
+
+| Platform | Asset |
+| :--- | :--- |
+| Windows x64 | `ds-bridge-windows-x64.exe` |
+| Linux x64 | `ds-bridge-linux-x64` |
+| Linux arm64 | `ds-bridge-linux-arm64` |
+| macOS x64 (Intel) | `ds-bridge-macos-x64` |
+| macOS arm64 (Apple Silicon) | `ds-bridge-macos-arm64` |
+
+Each file bundles Python, all backend/bot dependencies, the dashboard and the Playwright driver — no Python or Node.js installation is required. Run it:
+
+```bash
+./ds-bridge-windows-x64.exe          # Windows: double-click works too
+./ds-bridge-linux-x64
+./ds-bridge-macos-arm64
+```
+
+On first launch the executable creates a `.env` with generated `JWT_SECRET`, `ENCRYPTION_KEY` and a random admin password next to itself (or in `DSB_HOME`), starts the server at `http://127.0.0.1:8000/` and opens the dashboard in your browser. The console prints the admin login. Runtime data (SQLite DB, logs, optional browser downloads) stays in the same folder.
+
+- `ds-bridge --help` — list commands: `serve` (default), `bot`, `login`, `install-browser`.
+- `ds-bridge bot --token 123456:ABC... --api-key ds_live_...` — run the Telegram bot from the same executable.
+- `ds-bridge login --session ds-main` — sign in to DeepSeek once and save the encrypted session.
+- `ds-bridge install-browser` — download Playwright Chromium into `browsers/` if no system Chrome/Edge/Chromium is available (Windows usually has Edge; the app falls back to it automatically). On Linux, Playwright may also need system libraries: `sudo python -m playwright install-deps chromium` from a regular checkout or the equivalent distro packages.
+- `DSB_HOME=/path/to/folder` overrides the data directory; `DSB_NO_BROWSER=1` disables auto-opening the browser.
+
+Build and release are automated by `.github/workflows/release.yml` (PyInstaller on Windows, Ubuntu 22.04 x64/arm64, macOS Intel and Apple Silicon). To build locally for the current OS:
+
+```bash
+python -m pip install -e "./backend[dev,bot]" pyinstaller==6.22.3
+python -m PyInstaller --noconfirm --clean --distpath release packaging/ds_bridge.spec
 ```
 
 ## Quick start (Windows)

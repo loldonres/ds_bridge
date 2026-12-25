@@ -61,7 +61,9 @@ async def run_login(session_slug: str, base_url: str | None = None) -> int:
     print("=" * 70)
 
     async with async_playwright() as playwright:
-        browser = await playwright.chromium.launch(headless=False)
+        from app.bridge.browser import launch_chromium
+
+        browser = await launch_chromium(playwright, headless=False)
         context_kwargs = {"viewport": {"width": 1280, "height": 900}}
         if storage_state:
             context_kwargs["storage_state"] = storage_state

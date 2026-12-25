@@ -30,6 +30,10 @@ logs/
 # Reports
 load_test_report.*
 
+# Build outputs
+/release/
+/build/
+
 # Setup tool (C app)
 setup_tool/bin/*.o
 setup_tool/bridge_setup.ini

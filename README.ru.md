@@ -65,10 +65,47 @@ backend/                 FastAPI, Playwright-мост, Telegram-бот, тест
   tests/                 pytest с локальным mock DeepSeek SPA и SSE-сервером
 frontend/                React + TypeScript + Vite + Tailwind
 setup_tool/              Windows-сетапник: main.c, ui/, build.bat, WebView2 SDK
+packaging/               Точка входа portable-сборки и spec PyInstaller
+.github/workflows/       CI: portable-сборки для Windows / Linux / macOS
 .env.example             Шаблон конфигурации
 docker-compose.yml       Опциональный Docker-запуск
 README.md                Документация на английском
 README.ru.md             Этот файл
+```
+
+## Portable-сборки
+
+Готовые однофайловые сборки публикуются в разделе [Releases](https://github.com/loldonres/ds_bridge/releases):
+
+| Платформа | Файл |
+| :--- | :--- |
+| Windows x64 | `ds-bridge-windows-x64.exe` |
+| Linux x64 | `ds-bridge-linux-x64` |
+| Linux arm64 | `ds-bridge-linux-arm64` |
+| macOS x64 (Intel) | `ds-bridge-macos-x64` |
+| macOS arm64 (Apple Silicon) | `ds-bridge-macos-arm64` |
+
+Внутри каждого файла — Python, все зависимости backend/бота, веб-панель и Playwright-драйвер; Python и Node.js устанавливать не нужно. Запуск:
+
+```bash
+./ds-bridge-windows-x64.exe          # Windows: можно просто двойным кликом
+./ds-bridge-linux-x64
+./ds-bridge-macos-arm64
+```
+
+При первом запуске рядом с файлом (или в `DSB_HOME`) создаётся `.env` со случайными `JWT_SECRET`, `ENCRYPTION_KEY` и паролем администратора, сервер стартует на `http://127.0.0.1:8000/` и открывает панель в браузере. Логин администратора печатается в консоли. Данные (SQLite, логи, скачанный браузер) остаются в той же папке.
+
+- `ds-bridge --help` — список команд: `serve` (по умолчанию), `bot`, `login`, `install-browser`.
+- `ds-bridge bot --token 123456:ABC... --api-key ds_live_...` — запуск Telegram-бота из того же файла.
+- `ds-bridge login --session ds-main` — однократный вход в DeepSeek и сохранение зашифрованной сессии.
+- `ds-bridge install-browser` — скачать Playwright Chromium в папку `browsers/`, если в системе нет Chrome/Edge/Chromium (в Windows обычно есть Edge — приложение само использует его как резерв). В Linux может понадобиться установить системные библиотеки Chromium.
+- `DSB_HOME=/путь/к/папке` задаёт каталог данных; `DSB_NO_BROWSER=1` отключает автооткрытие браузера.
+
+Сборка и релиз автоматизированы в `.github/workflows/release.yml` (PyInstaller: Windows, Ubuntu 22.04 x64/arm64, macOS Intel и Apple Silicon). Локальная сборка под текущую ОС:
+
+```bash
+python -m pip install -e "./backend[dev,bot]" pyinstaller==6.22.3
+python -m PyInstaller --noconfirm --clean --distpath release packaging/ds_bridge.spec
 ```
 
 ## Быстрый старт (Windows)

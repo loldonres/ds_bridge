@@ -273,10 +273,12 @@ class DeepSeekBridgeWorker:
     async def start(self) -> None:
         from playwright.async_api import async_playwright
 
+        from app.bridge.browser import launch_chromium
+
         nav_timeout = int(self.selectors_loader.timings("navigation_timeout_ms", 30000))
         self._playwright = await async_playwright().start()
         try:
-            self._browser = await self._playwright.chromium.launch(headless=self.headless)
+            self._browser = await launch_chromium(self._playwright, headless=self.headless)
             context_kwargs: dict[str, Any] = {"viewport": {"width": 1280, "height": 900}}
             if self.storage_state:
                 context_kwargs["storage_state"] = self.storage_state

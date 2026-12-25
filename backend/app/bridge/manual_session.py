@@ -120,7 +120,9 @@ async def run_manual_session(
             result_future.set_result(action)
 
     async with async_playwright() as playwright:
-        browser = await playwright.chromium.launch(headless=headless)
+        from app.bridge.browser import launch_chromium
+
+        browser = await launch_chromium(playwright, headless=headless)
         context_kwargs: dict[str, Any] = {"viewport": {"width": 1280, "height": 900}}
         if storage_state:
             context_kwargs["storage_state"] = storage_state
